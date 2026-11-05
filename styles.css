@@ -885,10 +885,12 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
   padding: 15px 0; border-bottom: 1px solid var(--line);
   font-size: 0.87rem; line-height: 1.62; color: rgba(242, 239, 233, 0.52);
   transition: color 0.4s ease, padding-left 0.5s var(--ease);
+  text-wrap: pretty;
 }
 .ref-list li::before {
   content: counter(r, decimal-leading-zero);
   font-family: var(--mono); font-size: 9.5px; color: rgba(242, 239, 233, 0.24); padding-top: 3px;
+  font-variant-numeric: tabular-nums;
 }
 .ref-list li em { font-style: normal; color: rgba(242, 239, 233, 0.8); }
 @media (hover: hover) {
@@ -896,6 +898,7 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
   .ref-list li:hover::before { color: var(--cyan); }
 }
 .refs .micro { margin-top: 20px; }
+.ref-list li em { font-style: italic; }
 
 /* ── footer ────────────────────────────────────────────── */
 footer {
