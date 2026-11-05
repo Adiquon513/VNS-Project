@@ -897,6 +897,7 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
   .ref-list li:hover { color: rgba(242, 239, 233, 0.82); padding-left: 6px; }
   .ref-list li:hover::before { color: var(--cyan); }
 }
+.ref-list li > span { min-width: 0; }
 .refs .micro { margin-top: 20px; }
 .ref-list li em { font-style: italic; }
 
