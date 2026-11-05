@@ -1,511 +1,804 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>WCVS | Wearable Neuromodulation for Cytokine Regulation</title>
-    <meta name="title" content="WCVS | Wearable Neuromodulation for Cytokine Regulation">
-    <meta name="description" content="A feasibility-stage prototype for a wearable cryothermal-vibrotactile system designed to regulate the autonomic nervous system and suppress pro-inflammatory cytokines in cancer patients undergoing immunotherapy.">
-    <meta name="keywords" content="WCVS, Cytokine Release Syndrome, CRS, Vagus Nerve Stimulation, taVNS, Neuromodulation, Biomedical Engineering, Immunotherapy, Autonomic Nervous System, ISEF 2027">
-    <meta name="author" content="WCVS Project">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://wesad-project.vercel.app/">
-    <meta property="og:title" content="WCVS | Wearable Neuromodulation for Cytokine Regulation">
-    <meta property="og:description" content="Exploring non-pharmacological, real-time autonomic support for cancer patients through targetted Vagus and Sympathetic nerve stimulation.">
-    <meta property="og:image" content="https://wesad-project.vercel.app/og-image.jpg">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://wesad-project.vercel.app/">
-    <meta property="twitter:title" content="WCVS | Wearable Neuromodulation for Cytokine Regulation">
-    <meta property="twitter:description" content="A feasibility-stage prototype for a wearable cryothermal-vibrotactile system designed to regulate the autonomic nervous system and suppress pro-inflammatory cytokines.">
-    <meta property="twitter:image" content="https://wesad-project.vercel.app/og-image.jpg">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --color-obsidian: #0A0A0C;
-            --color-inflammatory: #FF3B30;
-            --color-bridge: #6366F1;
-            --color-regulation: #00F5FF;
-            --color-white: #F8FAFC;
-        }
-
-        body {
-            background-color: var(--color-obsidian);
-            color: var(--color-white);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-
-        .mono { font-family: 'JetBrains Mono', monospace; }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-        }
-
-        .text-gradient {
-            background: linear-gradient(to right, #fff, #6366F1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .glow-red { box-shadow: 0 0 50px rgba(255, 59, 48, 0.3); }
-        .glow-blue { box-shadow: 0 0 50px rgba(0, 245, 255, 0.3); }
-
-        .vibration-anim {
-            animation: vibrate 0.1s linear infinite;
-        }
-
-        @keyframes vibrate {
-            0% { transform: translate(0,0); }
-            25% { transform: translate(1px, -1px); }
-            50% { transform: translate(-1px, 1px); }
-            75% { transform: translate(1px, 1px); }
-            100% { transform: translate(0,0); }
-        }
-
-        #canvas-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .section-fade {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>WCVS — The Autonomic Bridge</title>
+<meta name="description" content="A wearable cryothermal–vibrotactile neuromodulation system exploring non-pharmacological support for depression and anxiety. Feasibility-stage prototype and ISEF research proposal." />
+<meta name="theme-color" content="#05060a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="WCVS — The Autonomic Bridge" />
+<meta property="og:description" content="Dual-site, non-electrical neuromodulation for the autonomic side of depression and anxiety. A feasibility-stage prototype." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Cpath d='M16 5v22' stroke='%233ff0d2' stroke-width='2'/%3E%3Ccircle cx='16' cy='11' r='3' fill='%233ff0d2'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%239b8cff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="antialiased">
-    <canvas id="canvas-bg"></canvas>
+<body>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference">
-        <div class="text-xl font-black tracking-tighter">WCVS <span class="text-indigo-500">.</span></div>
-        <div class="hidden md:flex gap-8 text-xs mono uppercase tracking-widest opacity-60">
-            <a href="#problem" class="hover:text-indigo-400 transition-colors">Problem</a>
-            <a href="#how-it-works" class="hover:text-indigo-400 transition-colors">Mechanism</a>
-            <a href="#protocol" class="hover:text-indigo-400 transition-colors">Protocol</a>
-            <a href="#system" class="hover:text-indigo-400 transition-colors">Engineering</a>
-            <a href="#evidence" class="hover:text-indigo-400 transition-colors">Evidence</a>
+<a class="skip" href="#crisis">Skip to content</a>
+
+<!-- ═══════════ ambient layers ═══════════ -->
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-mark">WCVS<span>·</span></div>
+    <div class="loader-line"><i></i></div>
+    <div class="loader-meta">
+      <span>SYSTEM CALIBRATION</span>
+      <span data-load-num>000</span>
+    </div>
+    <div class="loader-sub">Cryothermal / Vibrotactile / Dual-site</div>
+  </div>
+</div>
+
+<!-- ═══════════ chrome ═══════════ -->
+<nav id="nav">
+  <a class="brand" href="#top" aria-label="WCVS home">
+    <span class="brand-mark">WCVS</span><span class="brand-dot"></span>
+  </a>
+  <div class="nav-links">
+    <a href="#crisis"><i>01</i>The gap</a>
+    <a href="#mechanism"><i>02</i>Mechanism</a>
+    <a href="#evidence"><i>03</i>Evidence</a>
+    <a href="#device"><i>04</i>Device</a>
+    <a href="#readout"><i>05</i>Readout</a>
+    <a href="#protocol"><i>06</i>Protocol</a>
+    <a href="#roadmap"><i>07</i>Roadmap</a>
+  </div>
+  <div class="nav-tag">ISEF · BME</div>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <span class="kicker">Index</span>
+    <a href="#crisis" data-menu-link><i>01</i> The Gap</a>
+    <a href="#mechanism" data-menu-link><i>02</i> Mechanism</a>
+    <a href="#evidence" data-menu-link><i>03</i> Evidence</a>
+    <a href="#device" data-menu-link><i>04</i> Device</a>
+    <a href="#readout" data-menu-link><i>05</i> Readout</a>
+    <a href="#protocol" data-menu-link><i>06</i> Protocol</a>
+    <a href="#roadmap" data-menu-link><i>07</i> Roadmap</a>
+    <a href="#resources" data-menu-link><i>08</i> Resources</a>
+    <a href="#limits" data-menu-link><i>09</i> Limits</a>
+    <a href="#refs" data-menu-link><i>10</i> References</a>
+  </div>
+</div>
+
+<div id="progress" aria-hidden="true">
+  <span id="progressNum">00</span>
+  <div class="progress-rail"><i id="progressFill"></i></div>
+</div>
+
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"></div>
+
+<main id="top">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>Regeneron ISEF Research Proposal</span>
+        <span class="sep">/</span>
+        <span>Biomedical Engineering</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="htl"><span class="htw">the</span></span>
+        <span class="htl"><span class="htw serif">autonomic</span></span>
+        <span class="htl"><span class="htw">bridge<span class="hero-dot">.</span></span></span>
+      </h1>
+
+      <p class="hero-lede">
+        A wearable <em>cryothermal–vibrotactile</em> neuromodulation system for the
+        body side of <em>depression and anxiety</em>.
+      </p>
+
+      <div class="hero-chips">
+        <span>DUAL-SITE</span><span>NON-ELECTRICAL</span><span>CLOSED-LOOP</span><span>FEASIBILITY STAGE</span>
+      </div>
+
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#crisis">
+          <span class="cue-line"><i></i></span>
+          <span>Scroll to decode</span>
+        </a>
+        <div class="hero-spec">
+          <div><b>19 in</b><span>T1–T12</span></div>
+          <div><b>8 + 4</b><span>frame nodes</span></div>
+          <div><b>2 × 10 mm</b><span>copper straps</span></div>
         </div>
-    </nav>
+      </div>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex flex-col justify-center items-center px-6 text-center relative">
-        <div class="absolute inset-0 flex justify-center items-center pointer-events-none">
-            <div id="hero-orb" class="w-96 h-96 rounded-full bg-red-600/20 blur-[100px] glow-red"></div>
-        </div>
+    <div class="hero-fig" aria-hidden="true">
+      <div class="fig-frame">
+        <div class="fig-corner tl"></div><div class="fig-corner tr"></div>
+        <div class="fig-corner bl"></div><div class="fig-corner br"></div>
+        <div class="fig-label top">WCVS—01 / SCHEMATIC</div>
+        <div class="fig-label bottom">SPINAL ARRAY · TRAGUS PAD</div>
+        <svg id="rig" viewBox="0 0 460 780" role="presentation"></svg>
+      </div>
+    </div>
+  </div>
 
-        <h1 class="text-6xl md:text-9xl font-black tracking-tighter mb-4 z-10 leading-none">
-            THE <span class="text-gradient">AUTONOMIC</span><br>BRIDGE
-        </h1>
-        <p class="max-w-2xl text-lg md:text-xl text-slate-400 font-light z-10 leading-relaxed">
-            A Wearable Cryothermal-Vibrotactile Neuromodulation System for Cytokine Regulation During Cancer Immunotherapy.
+  <div class="hero-index">
+    <span>OCT 2026</span>
+    <span class="hero-index-line"></span>
+    <span>WCVS / 01</span>
+  </div>
+</section>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>anxiety has a body</span><i>◆</i>
+    <span>auricular branch of the vagus</span><i>◆</i>
+    <span>T1–T12 paraspinal</span><i>◆</i>
+    <span>no electrical current</span><i>◆</i>
+    <span>sub-threshold by design</span><i>◆</i>
+    <span>anxiety has a body</span><i>◆</i>
+    <span>auricular branch of the vagus</span><i>◆</i>
+    <span>T1–T12 paraspinal</span><i>◆</i>
+    <span>no electrical current</span><i>◆</i>
+    <span>sub-threshold by design</span><i>◆</i>
+  </div>
+</div>
+
+<!-- ═══════════ 01 THE GAP ═══════════ -->
+<section class="section crisis" id="crisis">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="kicker" data-reveal>01 — The gap</span>
+      <h2 class="h2" data-reveal>
+        The loop you can't<br /><span class="serif em">think</span> your way out of.
+      </h2>
+    </header>
+
+    <div class="crisis-grid">
+      <div class="crisis-copy">
+        <p class="lede" data-reveal>
+          Depression and anxiety are not only states of mind. They show up in the body —
+          in <strong>heart rate variability</strong>, skin conductance and breathing rate —
+          and those signals rarely settle just because someone has been told to relax.
         </p>
-        <div class="mt-12 z-10">
-            <div class="animate-bounce opacity-50">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </div>
-    </section>
+        <p data-reveal>
+          Standard care works, slowly and unevenly: therapy waitlists, SSRIs that take
+          weeks to reach full effect and carry side effects, benzodiazepines with
+          dependence risk. What is missing is something titratable, on-demand and
+          non-pharmacological for the autonomic half of the problem.
+        </p>
+        <p class="aside" data-reveal>
+          This is not an argument against medication or therapy. It is an argument for a
+          third, physiological lever — one a person could hold in their own hands, on a
+          bad afternoon, without waiting for an appointment.
+        </p>
 
-    <!-- Problem Section -->
-    <section id="problem" class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-24 relative">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-            <div class="section-fade">
-                <span class="mono text-red-500 text-xs uppercase tracking-widest mb-4 block">The Crisis</span>
-                <h2 class="text-4xl md:text-6xl font-bold mb-8 leading-tight">Cytokine Release<br>Syndrome (CRS)</h2>
-                <div class="space-y-6 text-slate-300 text-lg font-light leading-relaxed">
-                    <p>
-                        Modern cancer immunotherapies like CAR-T cells are revolutionary, but they trigger a fatal liability: <span class="text-white font-medium">systemic inflammation</span>.
-                    </p>
-                    <p>
-                        CRS occurs when immune cells release massive quantities of pro-inflammatory cytokines (TNF-α, IL-1β, IL-6), causing fever, hypotension, and multi-organ failure.
-                    </p>
-                    <p class="text-red-400 font-medium italic">
-                        Current interventions are pharmacological and reactive. There is no real-time, non-drug option for supporting the autonomic burden of treatment.
-                    </p>
-                </div>
-            </div>
-            <div class="relative section-fade">
-                <div class="glass p-8 aspect-square flex flex-col justify-center items-center text-center relative overflow-hidden">
-                    <div class="absolute inset-0 bg-red-900/10 animate-pulse"></div>
-                    <div class="text-8xl font-black text-red-600 opacity-20 absolute">STORM</div>
-                    <div class="z-10">
-                        <div class="text-5xl font-bold mb-2">INFUSION</div>
-                        <div class="mono text-red-500 text-sm uppercase">Systemic Inflammation Active</div>
-                    </div>
-                </div>
-            </div>
+        <div class="stats">
+          <div class="stat" data-reveal style="--d:.05s">
+            <div class="stat-num">280M</div>
+            <div class="stat-cap">People living with<br />depression (WHO)</div>
+            <div class="stat-bar"><i style="--w:92%"></i></div>
+          </div>
+          <div class="stat" data-reveal style="--d:.15s">
+            <div class="stat-num">301M</div>
+            <div class="stat-cap">Living with an<br />anxiety disorder (WHO)</div>
+            <div class="stat-bar"><i style="--w:82%"></i></div>
+          </div>
+          <div class="stat" data-reveal style="--d:.25s">
+            <div class="stat-num">2–6 wk</div>
+            <div class="stat-cap">For an SSRI to reach<br />full effect</div>
+            <div class="stat-bar"><i style="--w:34%"></i></div>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- How it Works / Biology Section -->
-    <section id="how-it-works" class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-24 relative">
-        <div class="text-center mb-24 section-fade">
-            <span class="mono text-indigo-500 text-xs uppercase tracking-widest mb-4 block">The Mechanism</span>
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">How WCVS Actually Works</h2>
-            <p class="max-w-3xl mx-auto text-slate-400 text-lg font-light">
-                The system acts as an external regulatory loop, using two targeted biological "entry points" to shift the body's state.
+      <div class="storm" data-storm data-reveal>
+        <canvas data-storm-canvas aria-hidden="true"></canvas>
+        <div class="storm-grid" aria-hidden="true"></div>
+        <div class="storm-hud">
+          <div class="hud-row"><span>STRESS INDEX</span><b data-cyto>100</b></div>
+          <div class="hud-row"><span>SYMPATHETIC LOAD</span><b data-symp>100</b></div>
+          <div class="hud-row"><span>STATE</span><b data-state>AROUSED</b></div>
+        </div>
+        <button class="storm-btn" data-storm-btn type="button">
+          <span class="sb-dot"></span>press &amp; hold to regulate
+        </button>
+        <p class="micro">Illustrative model of the intended direction of effect. Not patient data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 MECHANISM ═══════════ -->
+<section class="mech" id="mechanism" data-mech>
+  <div class="mech-stage">
+    <div class="wrap mech-grid">
+      <div class="mech-copy">
+        <span class="kicker">02 — Mechanism</span>
+        <h2 class="h2">One reflex.<br /><span class="serif em">Two</span> entry points.</h2>
+
+        <ol class="mech-steps">
+          <li data-step="0" class="on">
+            <span class="ms-num">01 / AFFERENT</span>
+            <h3>Tragus</h3>
+            <p>
+              Vibration on the tragus — the small cartilaginous flap at the front of the
+              ear, carried almost entirely by the <strong>auricular branch of the vagus</strong>
+              (ABVN). Surface contact only; nothing is inserted.
             </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-12">
-            <!-- Vagus Path -->
-            <div class="glass p-10 section-fade group hover:border-cyan-500 transition-all duration-500 cursor-default">
-                <div class="flex justify-between items-start mb-8">
-                    <div class="p-3 bg-cyan-500/20 rounded-xl text-cyan-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    </div>
-                    <span class="mono text-xs text-cyan-500 opacity-60 uppercase">Vagal Pathway</span>
-                </div>
-                <h3 class="text-2xl font-bold mb-4">The Ear (Cymba Concha)</h3>
-                <p class="text-slate-400 font-light mb-6 leading-relaxed">
-                    We target the <span class="text-white">auricular branch of the vagus nerve (ABVN)</span>. By delivering precise vibrotactile stimulation here, we engage the <span class="text-cyan-400">Cholinergic Anti-Inflammatory Pathway (CAP)</span>.
-                </p>
-                <div class="bg-black/40 p-4 rounded-lg border border-white/5 mb-6">
-                    <div class="mono text-[10px] text-slate-500 uppercase mb-2">Biological Effect</div>
-                    <p class="text-sm text-slate-300">Suppresses TNF-α, IL-1β, and IL-6 release via the splenic nerve $\rightarrow$ Reduces systemic inflammation.</p>
-                </div>
-                <div class="flex gap-4">
-                    <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-[10px] mono rounded-full border border-cyan-500/20">Parasympathetic Activation</span>
-                    <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-[10px] mono rounded-full border border-cyan-500/20">Anti-Inflammatory</span>
-                </div>
-            </div>
-
-            <!-- Sympathetic Path -->
-            <div class="glass p-10 section-fade group hover:border-indigo-500 transition-all duration-500 cursor-default">
-                <div class="flex justify-between items-start mb-8">
-                    <div class="p-3 bg-indigo-500/20 rounded-xl text-indigo-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04M12 21.47a11.955 11.955 0 01-8.618 3.04M12 21.47V2.944"></path></svg>
-                    </div>
-                    <span class="mono text-xs text-indigo-500 opacity-60 uppercase">Sympathetic Path</span>
-                </div>
-                <h3 class="text-2xl font-bold mb-4">The Spine (T1–T12)</h3>
-                <p class="text-slate-400 font-light mb-6 leading-relaxed">
-                    Targeting the <span class="text-white">thoracic paraspinal region</span>. We target the sympathetic chain to regulate the "fight-or-flight" response that often accompanies CRS.
-                </p>
-                <div class="bg-black/40 p-4 rounded-lg border border-white/5 mb-6">
-                    <div class="mono text-[10px] text-slate-500 uppercase mb-2">Biological Effect</div>
-                    <p class="text-sm text-slate-300">Uses sub-threshold, gradual-onset stimulation to modulate autonomic arousability $\rightarrow$ Reduces physical stress signals.</p>
-                </div>
-                <div class="flex gap-4">
-                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-[10px] mono rounded-full border border-indigo-500/20">Stress Regulation</span>
-                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-[10px] mono rounded-full border border-indigo-500/20">Autonomic Balance</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Protocol Section -->
-    <section id="protocol" class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-24 relative bg-white/5">
-        <div class="text-center mb-24 section-fade">
-            <span class="mono text-emerald-500 text-xs uppercase tracking-widest mb-4 block">The User Journey</span>
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">Clinical Protocol</h2>
-            <p class="max-w-3xl mx-auto text-slate-400 text-lg font-light">
-                The system follows a strict, safe, and verifiable sequence to ensure the patient moves from stress to regulation.
+          </li>
+          <li data-step="1">
+            <span class="ms-num">02 / CENTRAL</span>
+            <h3>Brainstem relay</h3>
+            <p>
+              Afferent signals reach the nucleus tractus solitarius. Efferent vagal fibres
+              route through the splenic nerve toward the celiac ganglion.
             </p>
-        </div>
-
-        <div class="max-w-4xl mx-auto w-full space-y-8">
-            <!-- Step 1 -->
-            <div class="glass p-8 flex gap-8 section-fade items-center">
-                <div class="text-4xl font-black text-slate-700 mono">01</div>
-                <div>
-                    <h4 class="text-xl font-bold mb-2">Baseline Recording</h4>
-                    <p class="text-slate-400 font-light">Capture RMSSD, GSR, and Respiratory rate at rest. Administer STAI-6 anxiety scale.</p>
-                </div>
-            </div>
-            <!-- Step 2 -->
-            <div class="glass p-8 flex gap-8 section-fade items-center border-l-4 border-indigo-500">
-                <div class="text-4xl font-black text-indigo-500 mono">02</div>
-                <div>
-                    <h4 class="text-xl font-bold mb-2">Gradual Activation</h4>
-                    <p class="text-slate-400 font-light">Cold air (4–7°C) and vibrotactile stimulation ramp up over several seconds—never sudden onset to avoid stress response.</p>
-                </div>
-            </div>
-            <!-- Step 3 -->
-            <div class="glass p-8 flex gap-8 section-fade items-center">
-                <div class="text-4xl font-black text-slate-700 mono">03</div>
-                <div>
-                    <h4 class="text-xl font-bold mb-2">Real-Time Monitoring</h4>
-                    <p class="text-slate-400 font-light">Continuous tracking. If GSR rises or HRV falls, intensity is reduced automatically to prevent sympathetic arousal.</p>
-                </div>
-            </div>
-            <!-- Step 4 -->
-            <div class="glass p-8 flex gap-8 section-fade items-center border-l-4 border-cyan-500">
-                <div class="text-4xl font-black text-cyan-500 mono">04</div>
-                <div>
-                    <h4 class="text-xl font-bold mb-2">Verification</h4>
-                    <p class="text-slate-400 font-light">Post-session RMSSD and GSR analysis. Re-administer STAI-6 to confirm subjective calm.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- System Section -->
-    <section id="system" class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-24 relative">
-        <div class="text-center mb-24 section-fade">
-            <span class="mono text-cyan-500 text-xs uppercase tracking-widest mb-4 block">The Engineering</span>
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">The WCVS Architecture</h2>
-            <p class="max-w-3xl mx-auto text-slate-400 text-lg font-light">
-                A closed-loop neuromodulation system integrating thermal and vibrotactile modalities.
+          </li>
+          <li data-step="2">
+            <span class="ms-num">03 / EFFERENT</span>
+            <h3>α7nAChR</h3>
+            <p>
+              Acetylcholine binds α7 nicotinic receptors on macrophages, suppressing
+              NF-κB and downstream <strong>TNF-α, IL-1β and IL-6</strong> — inflammatory
+              signalling repeatedly reported in a harder-to-treat subtype of depression.
             </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="glass p-8 section-fade">
-                <div class="text-cyan-400 mb-4">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Cryothermal Cooling</h3>
-                <p class="text-slate-400 text-sm font-light leading-relaxed mb-4">
-                    High-conductivity braided copper strips integrated with Peltier modules and 70mm heatsinks. Delivers targeted cold-therapy (4–7°C) for autonomic regulation.
-                </p>
-                <div class="mono text-[10px] text-slate-500 uppercase tracking-tighter">Braided Copper / Peltier-Driven</div>
-            </div>
-
-            <div class="glass p-8 section-fade">
-                <div class="text-indigo-400 mb-4">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Vibrotactile Nodes</h3>
-                <p class="text-slate-400 text-sm font-light leading-relaxed mb-4">
-                    10 ERM actuator nodes (9 Thoracic, 1 Auricular). Sub-threshold, gradual-onset vibration to engage the Cholinergic Anti-Inflammatory Pathway.
-                </p>
-                <div class="mono text-[10px] text-slate-500 uppercase tracking-tighter">9,000 RPM / TPU Pockets</div>
-            </div>
-
-            <div class="glass p-8 section-fade">
-                <div class="text-red-400 mb-4">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Safety Logic</h3>
-                <p class="text-slate-400 text-sm font-light leading-relaxed mb-4">
-                    Bimetallic thermal cutoffs (12-15°C) and hardware-enforced session timers, fully independent of software control for fail-safe operation.
-                </p>
-                <div class="mono text-[10px] text-slate-500 uppercase tracking-tighter">Hardware Cut-offs / Physical Kill-Switch</div>
-            </div>
-        </div>
-
-        <!-- Innovation Comparison -->
-        <div class="mt-24 section-fade">
-            <div class="glass p-10 border-l-4 border-indigo-500">
-                <h3 class="text-2xl font-bold mb-6">Innovation vs. Traditional VNS</h3>
-                <div class="grid md:grid-cols-2 gap-12">
-                    <div>
-                        <div class="mono text-xs text-slate-500 uppercase mb-4">Traditional taVNS</div>
-                        <ul class="space-y-3 text-slate-400 text-sm font-light">
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500">✕</span> Electrical current stimulation
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500">✕</span> Single stimulation site (usually ear only)
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500">✕</span> Reactive pharmacological support
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="mono text-xs text-cyan-500 uppercase mb-4">WCVS Approach</div>
-                        <ul class="space-y-3 text-slate-300 text-sm font-medium">
-                            <li class="flex items-start gap-2">
-                                <span class="text-cyan-400">✓</span> Vibrotactile & Cryothermal (Non-Electrical)
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-cyan-400">✓</span> Dual-Site (Ear + Thoracic Sympathetic)
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-cyan-400">✓</span> Real-time, non-drug autonomic support
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Field Notes Section -->
-    <section class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-24 relative bg-indigo-900/10">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-            <div class="relative section-fade">
-                <div class="glass p-8 border-dashed border-2 border-indigo-500/30 relative">
-                    <div class="absolute -top-4 -left-4 bg-indigo-500 text-white px-3 py-1 text-[10px] mono rounded uppercase font-bold">Field Note #01</div>
-                    <div class="text-5xl font-black text-indigo-600 opacity-20 absolute right-4 bottom-4">VAT</div>
-                    <div class="z-10">
-                        <h3 class="text-2xl font-bold mb-4">The Vibroacoustic Discovery</h3>
-                        <p class="text-slate-400 font-light mb-6 leading-relaxed">
-                            During prototyping, we discovered that vibration-node contact with the TPU manifold produced a low-frequency sound reported as "subjectively soothing."
-                        </p>
-                        <p class="text-sm text-slate-300 font-medium">
-                            This aligns with <span class="text-indigo-400">Vibroacoustic Therapy (VAT)</span> research (20-120 Hz), suggesting a secondary relaxation mechanism that compounds the targeted nerve stimulation.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="section-fade">
-                <span class="mono text-indigo-400 text-xs uppercase tracking-widest mb-4 block">Incidental Finding</span>
-                <h2 class="text-4xl md:text-6xl font-bold mb-8 leading-tight">Beyond Targeted<br>Stimulation</h2>
-                <p class="text-slate-300 text-lg font-light leading-relaxed">
-                    Real-world prototyping often reveals truths that literature misses. By documenting these "incidental findings," we move the WCVS from a rigid prototype to a living, evidence-based system.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Evidence Section -->
-    <section id="evidence" class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-24 relative">
-        <div class="text-center mb-24 section-fade">
-            <span class="mono text-green-500 text-xs uppercase tracking-widest mb-4 block">The Evidence</span>
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">Measuring the Shift</h2>
-            <p class="max-w-3xl mx-auto text-slate-400 text-lg font-light">
-                Convergence across four independent channels provides a credible data package for feasibility.
+          </li>
+          <li data-step="3">
+            <span class="ms-num">04 / THORACIC</span>
+            <h3>T5–T9</h3>
+            <p>
+              The splanchnic–celiac route is densest mid-thoracic — hence a T1–T12 array.
+              Drive stays deliberately sub-threshold: strong sympathetic stimulation does
+              the opposite of what we want.
             </p>
+          </li>
+        </ol>
+
+        <p class="mech-caveat">
+          The cholinergic anti-inflammatory pathway is well characterised for
+          <em>electrical</em> VNS. Vibrotactile evidence at this site is earlier and
+          thinner — which is exactly what Aim 2 is scoped to test.
+        </p>
+      </div>
+
+      <div class="mech-fig" aria-hidden="true">
+        <svg viewBox="0 0 640 720" id="mechSvg">
+          <defs>
+            <linearGradient id="gTrace" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ff0d2" />
+              <stop offset="1" stop-color="#9b8cff" />
+            </linearGradient>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          <!-- ear -->
+          <g class="ear" stroke="rgba(242,239,233,.35)" fill="none" stroke-width="1.2">
+            <path d="M112 62c30 0 46 18 46 40s-14 38-30 46c-12 6-22 2-24-8" />
+            <path d="M118 78c18 0 28 12 28 26s-10 24-22 30" />
+            <path d="M126 94c8 0 12 6 12 12s-5 10-10 12" />
+            <circle cx="112" cy="96" r="4" fill="#3ff0d2" stroke="none" />
+            <circle cx="112" cy="96" r="12" fill="none" stroke="rgba(63,240,210,.45)" />
+          </g>
+          <text x="112" y="146" class="svg-lab">TRAGUS</text>
+          <text x="112" y="162" class="svg-lab dim">ABVN</text>
+
+          <!-- brainstem -->
+          <g class="brain" opacity=".9">
+            <rect x="288" y="86" width="132" height="64" rx="32" fill="rgba(155,140,255,.06)" stroke="rgba(155,140,255,.35)" />
+            <text x="354" y="116" class="svg-lab mid" text-anchor="middle">NTS</text>
+            <text x="354" y="132" class="svg-lab mid dim" text-anchor="middle">brainstem</text>
+          </g>
+
+          <!-- spine -->
+          <g class="spine">
+            <line x1="330" y1="196" x2="330" y2="608" stroke="rgba(242,239,233,.18)" stroke-width="1" />
+            <g id="spineTicks"></g>
+            <text x="330" y="188" class="svg-lab mid" text-anchor="middle">T1</text>
+            <text x="330" y="628" class="svg-lab mid" text-anchor="middle">T12</text>
+            <text x="360" y="660" class="svg-lab" fill="rgba(242,239,233,.28)">THORACIC SYMPATHETIC CHAIN</text>
+          </g>
+
+          <!-- celiac / spleen -->
+          <g class="celiac">
+            <ellipse cx="512" cy="556" rx="48" ry="32" fill="rgba(255,74,46,.05)" stroke="rgba(255,74,46,.3)" />
+            <text x="512" y="552" class="svg-lab mid" text-anchor="middle">CELIAC</text>
+            <text x="512" y="568" class="svg-lab mid dim" text-anchor="middle">ganglion</text>
+          </g>
+
+          <!-- macrophage -->
+          <g class="mac" transform="translate(512 664)">
+            <circle r="34" fill="rgba(63,240,210,.04)" stroke="rgba(63,240,210,.3)" />
+            <circle cx="-10" cy="-8" r="5" fill="rgba(63,240,210,.5)" />
+            <circle cx="10" cy="6" r="4" fill="rgba(63,240,210,.35)" />
+            <text y="54" class="svg-lab mid" text-anchor="middle">MACROPHAGE · α7nAChR</text>
+          </g>
+
+          <!-- traces -->
+          <g fill="none" stroke-width="1.6" stroke-linecap="round">
+            <path class="trace" id="t1" d="M128 96C210 96 250 104 300 112" stroke="url(#gTrace)" />
+            <path class="trace" id="t2" d="M330 150C330 236 244 300 244 412c0 92 132 128 220 142" stroke="url(#gTrace)" />
+            <path class="trace" id="t3" d="M346 372c86 8 132 82 150 154" stroke="url(#gTrace)" />
+            <path class="trace" id="t4" d="M512 588v40" stroke="url(#gTrace)" />
+          </g>
+          <circle id="pulse" r="5" fill="#3ff0d2" filter="url(#soft)" />
+        </svg>
+
+        <div class="fig-readout">
+          <span data-fr="0" class="on">AFFERENT → NTS</span>
+          <span data-fr="1">EFFERENT → SPLENIC N.</span>
+          <span data-fr="2">α7nAChR → ↓ NF-κB</span>
+          <span data-fr="3">T5–T9 SUB-THRESHOLD</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div class="grid md:grid-cols-4 gap-4">
-            <div class="glass p-6 section-fade text-center">
-                <div class="text-3xl font-black text-cyan-400 mb-2">HRV</div>
-                <div class="mono text-[10px] uppercase text-slate-500 mb-4">RMSSD / Vagal Tone</div>
-                <div class="h-24 flex items-end justify-center gap-1">
-                    <div class="w-1 bg-cyan-500/30 h-1/2 animate-pulse"></div>
-                    <div class="w-1 bg-cyan-500/50 h-2/3 animate-pulse"></div>
-                    <div class="w-1 bg-cyan-500 h-3/4 animate-pulse"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4">Primary Metric</p>
-            </div>
-            <div class="glass p-6 section-fade text-center">
-                <div class="text-3xl font-black text-indigo-400 mb-2">GSR</div>
-                <div class="mono text-[10px] uppercase text-slate-500 mb-4">Skin Conductance</div>
-                <div class="h-24 flex items-center justify-center">
-                    <div class="w-full h-1 bg-indigo-500/20 relative overflow-hidden">
-                        <div class="absolute h-full w-1/3 bg-indigo-500 animate-ping"></div>
-                    </div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4">Sympathetic Check</p>
-            </div>
-            <div class="glass p-6 section-fade text-center">
-                <div class="text-3xl font-black text-emerald-400 mb-2">RR</div>
-                <div class="mono text-[10px] uppercase text-slate-500 mb-4">Respiratory Rate</div>
-                <div class="h-24 flex items-center justify-center">
-                    <svg class="w-16 h-8 text-emerald-500 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                </div>
-                <p class="text-xs text-slate-400 mt-4">Autonomic State</p>
-            </div>
-            <div class="glass p-6 section-fade text-center">
-                <div class="text-3xl font-black text-white mb-2">STAI-6</div>
-                <div class="mono text-[10px] uppercase text-slate-500 mb-4">Self-Report Anxiety</div>
-                <div class="h-24 flex items-center justify-center">
-                    <div class="text-xl font-bold">10 <span class="text-slate-600">&rarr;</span> 3</div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4">Subjective Experience</p>
-            </div>
+<!-- ═══════════ 03 EVIDENCE ═══════════ -->
+<section class="section evidence" id="evidence">
+  <div class="wrap">
+    <header class="sec-head split">
+      <span class="kicker" data-reveal>03 — Evidence</span>
+      <h2 class="h2" data-reveal>
+        The precedent —<br />and the <span class="serif em">holes</span> in it.
+      </h2>
+      <p class="lede narrow" data-reveal>
+        Every claim in this project traces to something published. Where the evidence
+        runs out, the proposal says so.
+      </p>
+    </header>
+
+    <div class="cards">
+      <article class="card" data-tilt data-reveal style="--d:.02s">
+        <div class="card-top"><span class="card-year">2016</span><span class="card-tag">CAP in humans</span></div>
+        <h3>Koopman et al. — PNAS</h3>
+        <p>Implanted vagus nerve stimulation suppressed cytokine production and reduced disease severity in rheumatoid arthritis — proof that vagal stimulation moves human immune signalling.</p>
+        <div class="card-foot"><span>Electrical · implanted</span><span class="arrow">↗</span></div>
+      </article>
+
+      <article class="card accent" data-tilt data-reveal style="--d:.08s">
+        <div class="card-top"><span class="card-year">2019</span><span class="card-tag">Closest precedent</span></div>
+        <h3>Vibrotactile auricular pilot</h3>
+        <p>Vibrotactile stimulation on this nerve branch reduced TNF, IL-6 and IL-1β production and disease severity in a small rheumatoid arthritis cohort — a neighbouring patch of the same branch; we target the tragus.</p>
+        <div class="card-foot"><span>Vibrotactile · non-electrical</span><span class="arrow">↗</span></div>
+      </article>
+
+      <article class="card" data-tilt data-reveal style="--d:.14s">
+        <div class="card-top"><span class="card-year">2025</span><span class="card-tag">Mood outcomes</span></div>
+        <h3>taVNS and affect</h3>
+        <p>Bilateral auricular stimulation reduced fatigue and depression scores alongside increased heart rate variability in a 2025 clinical trial.</p>
+        <div class="card-foot"><span>Electrical · HRV primary</span><span class="arrow">↗</span></div>
+      </article>
+
+      <article class="card" data-tilt data-reveal style="--d:.02s">
+        <div class="card-top"><span class="card-year">2025</span><span class="card-tag">Meta-analysis</span></div>
+        <h3>Cold-water immersion &amp; mood</h3>
+        <p>Eleven studies, more than 3,000 participants: significant reductions in depressive symptoms, anxiety and perceived stress.</p>
+        <div class="card-foot"><span>Behavioural · n &gt; 3,000</span><span class="arrow">↗</span></div>
+      </article>
+
+      <article class="card warn" data-tilt data-reveal style="--d:.08s">
+        <div class="card-top"><span class="card-year">2026</span><span class="card-tag">Counter-evidence</span></div>
+        <h3>Cold reduces vagal tone</h3>
+        <p>During immersion, cold-water exposure produced a measurable decrease in HRV-indexed vagal tone — so the mood benefit may not be vagally mediated.</p>
+        <div class="card-foot"><span>The route is not straightforward</span><span class="arrow">↗</span></div>
+      </article>
+
+      <article class="card" data-tilt data-reveal style="--d:.14s">
+        <div class="card-top"><span class="card-year">2022–26</span><span class="card-tag">Secondary</span></div>
+        <h3>Vibroacoustic response</h3>
+        <p>Low-frequency sound and vibration (20–120 Hz) associated with parasympathetic-shift physiology in pilot work.</p>
+        <div class="card-foot"><span>Tracked, not claimed</span><span class="arrow">↗</span></div>
+      </article>
+    </div>
+
+    <div class="open-q" data-reveal>
+      <span class="oq-mark">?</span>
+      <div>
+        <h4>The open question we refuse to paper over</h4>
+        <p>
+          Cooling demonstrably helps mood. Whether that runs through vagal activation is
+          contested — and the 2026 HRV finding argues against the simple story. The
+          cooling subsystem's mechanism is therefore treated as an empirical question,
+          not a premise.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 DEVICE (pinned horizontal) ═══════════ -->
+<section class="device" id="device">
+  <div class="pin-wrap" data-pin>
+    <div class="pin-stage">
+      <div class="pin-head wrap">
+        <div>
+          <span class="kicker">04 — The instrument</span>
+          <h2 class="h2">Four subsystems.<br /><span class="serif em">One</span> garment.</h2>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-24 px-6 text-center border-t border-white/10">
-        <div class="mono text-[10px] text-slate-600 uppercase tracking-[0.2em] mb-8">
-            Feasibility Stage Prototype // No Therapeutic Claims
+        <div class="pin-meta">
+          <span>SCROLL →</span>
+          <div class="pin-dots"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
-        <div class="text-sm text-slate-500 font-light">
-            &copy; 2026 WCVS Project. Designed for ISEF Biomedical Engineering.
+      </div>
+
+      <div class="device-track" data-track>
+        <article class="panel">
+          <div class="panel-head"><span class="panel-num">01</span><span class="panel-kind">Cryothermal</span></div>
+          <h3>Two braided<br />copper cold straps</h3>
+          <p class="panel-lede">
+            The frame itself is unremarkable printed TPU. The cold comes from two 10 mm
+            braided copper straps running its length: four Peltier modules chill the
+            copper, and the copper carries that cold straight to the skin.
+          </p>
+          <dl class="specs">
+            <div><dt>Frame</dt><dd>Printed 85A TPU, plain — no channels</dd></div>
+            <div><dt>Spine length</dt><dd>482.6 mm · T1–T12</dd></div>
+            <div><dt>Cold path</dt><dd>2 × braided copper, 10 mm wide</dd></div>
+            <div><dt>Peltiers</dt><dd>4 total · 2 bonded to each strap</dd></div>
+            <div><dt>Coupling</dt><dd>Conductive — copper to skin</dd></div>
+            <div><dt>Control</dt><dd>Each strap driven independently</dd></div>
+            <div><dt>No fluid path</dt><dd>No tubes, manifold or blower</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><span class="panel-num">02</span><span class="panel-kind">Vibrotactile</span></div>
+          <h3>Twelve nodes<br />in the frame</h3>
+          <p class="panel-lede">
+            Eight nodes run down the middle of the frame, with four more attached outboard
+            to widen coverage. Spacing stays above the two-point tactile discrimination
+            threshold for dorsal skin, so each node reads as a distinct point.
+          </p>
+          <dl class="specs">
+            <div><dt>Midline</dt><dd>8 × ERM · 9,000 RPM class</dd></div>
+            <div><dt>Attached</dt><dd>4 × ERM, bracketed outboard</dd></div>
+            <div><dt>Pockets</dt><dd>TPU · 1.5 mm wall · 4 mm cavity</dd></div>
+            <div><dt>Tragus node</dt><dd>1 × ERM in a TPU holder, off-frame</dd></div>
+            <div><dt>Mounting</dt><dd>Skin-safe adhesive pads — no ear hook, no straps</dd></div>
+            <div><dt>Contact</dt><dd>Tragus skin · surface contact only</dd></div>
+            <div><dt>Onset</dt><dd>Gradual ramp, several seconds</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><span class="panel-num">03</span><span class="panel-kind">Sensing</span></div>
+          <h3>Four independent<br />channels</h3>
+          <p class="panel-lede">
+            Each channel reflects a distinct physiological system rather than repeating
+            the same signal. Convergence is the evidence, not any single number.
+          </p>
+          <dl class="specs">
+            <div><dt>HRV · RMSSD</dt><dd>MAX30102 PPG, fingertip</dd></div>
+            <div><dt>EDA / GSR</dt><dd>Skin conductance — sympathetic</dd></div>
+            <div><dt>Respiration</dt><dd>Piezo chest band</dd></div>
+            <div><dt>Self-report</dt><dd>STAI-6 · GAD-7 · PHQ-9, pre / post</dd></div>
+          </dl>
+          <div class="panel-note">
+            Live monitoring doubles as a safeguard: if GSR rises or HRV falls, intensity
+            drops — catching the failure mode where stimulation provokes stress instead
+            of calming it.
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><span class="panel-num">04</span><span class="panel-kind">Safety</span></div>
+          <h3>Hardware that<br />cannot be argued with</h3>
+          <p class="panel-lede">
+            Safety-critical cutoffs sit outside firmware. A software fault cannot defeat
+            them.
+          </p>
+          <dl class="specs">
+            <div><dt>Thermal</dt><dd>Bimetallic cutoff, 12–15 °C at the strap</dd></div>
+            <div><dt>Timer</dt><dd>5 min initial → 10 min after wear-testing</dd></div>
+            <div><dt>Kill switch</dt><dd>Physical, independent of logic</dd></div>
+            <div><dt>Redundancy</dt><dd>Separate cutoff per copper strap</dd></div>
+            <div><dt>Current</dt><dd>None delivered to the body</dd></div>
+          </dl>
+          <div class="panel-note">
+            Two cold paths, each with its own cutoff: if one strap or its Peltiers
+            misbehave, the other half still fails safe on its own.
+          </div>
+        </article>
+      </div>
+
+      <div class="pin-progress"><i data-pin-fill></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 READOUT ═══════════ -->
+<section class="section readout" id="readout">
+  <div class="wrap">
+    <header class="sec-head split">
+      <span class="kicker" data-reveal>05 — The readout</span>
+      <h2 class="h2" data-reveal>What a session<br />should <span class="serif em">look</span> like.</h2>
+      <p class="lede narrow" data-reveal>
+        A simulated ramped session across all four channels. Watch for convergence —
+        not a single dramatic number.
+      </p>
+    </header>
+
+    <div class="dash" data-dash data-reveal>
+      <div class="dash-top">
+        <div class="dash-id">
+          <span class="dash-dot"></span>
+          <span>SESSION MODEL · WCVS-01</span>
         </div>
-    </footer>
+        <div class="dash-clock"><span data-dash-time>00:00</span> / <span>00:18</span></div>
+        <button class="dash-btn" data-dash-btn type="button"><span>Run session</span></button>
+      </div>
 
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
+      <div class="metrics">
+        <article class="metric" data-metric="hrv">
+          <div class="m-head"><span>HRV · RMSSD</span><b data-val>42</b><em>ms</em></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="m-grid" d="M0 24h320M0 48h320M0 72h320" />
+            <path class="m-line" d="" />
+          </svg>
+          <div class="m-foot"><span>Vagal tone</span><i class="up">▲ rising</i></div>
+        </article>
 
-        // Background Canvas Logic
-        const canvas = document.getElementById('canvas-bg');
-        const ctx = canvas.getContext('2d');
-        let width, height;
+        <article class="metric" data-metric="eda">
+          <div class="m-head"><span>EDA · GSR</span><b data-val>8.4</b><em>µS</em></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="m-grid" d="M0 24h320M0 48h320M0 72h320" />
+            <path class="m-line" d="" />
+          </svg>
+          <div class="m-foot"><span>Sympathetic arousal</span><i class="down">▼ falling</i></div>
+        </article>
 
-        function resize() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
-        }
-        window.addEventListener('resize', resize);
-        resize();
+        <article class="metric" data-metric="rr">
+          <div class="m-head"><span>RESPIRATION</span><b data-val>17.2</b><em>bpm</em></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="m-grid" d="M0 24h320M0 48h320M0 72h320" />
+            <path class="m-line" d="" />
+          </svg>
+          <div class="m-foot"><span>Rate &amp; depth</span><i class="down">▼ slowing</i></div>
+        </article>
 
-        const particles = [];
-        for(let i=0; i<50; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                size: Math.random() * 2 + 1,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                color: Math.random() > 0.5 ? '#6366F1' : '#00F5FF'
-            });
-        }
+        <article class="metric" data-metric="gad">
+          <div class="m-head"><span>GAD-7</span><b data-val>14</b><em>score</em></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="m-grid" d="M0 24h320M0 48h320M0 72h320" />
+            <path class="m-line" d="" />
+          </svg>
+          <div class="m-foot"><span>Anxiety symptoms (0–21)</span><i class="down">▼ falling</i></div>
+        </article>
+      </div>
 
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                if(p.x < 0 || p.x > width) p.vx *= -1;
-                if(p.y < 0 || p.y > height) p.vy *= -1;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
-                ctx.fillStyle = p.color;
-                ctx.globalAlpha = 0.3;
-                ctx.fill();
-            });
-            requestAnimationFrame(animate);
-        }
-        animate();
+      <p class="micro dash-note">
+        Simulated for illustration. Real values come from the pilot described in section 06 —
+        no fabricated subject data is presented anywhere on this site.
+      </p>
+    </div>
+  </div>
+</section>
 
-        // GSAP Animations
-        gsap.to('#hero-orb', {
-            scrollTrigger: {
-                trigger: 'body',
-                start: 'top top',
-                end: '#problem top center',
-                scrub: true
-            },
-            scale: 0.2,
-            opacity: 0,
-            backgroundColor: '#00F5FF'
-        });
+<!-- ═══════════ 06 PROTOCOL ═══════════ -->
+<section class="section protocol" id="protocol">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="kicker" data-reveal>06 — The session</span>
+      <h2 class="h2" data-reveal>Nothing happens<br />all at <span class="serif em">once</span>.</h2>
+    </header>
 
-        document.querySelectorAll('.section-fade').forEach(el => {
-            gsap.to(el, {
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse'
-                },
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
-        });
-    </script>
+    <div class="proto-grid">
+      <ol class="steps">
+        <li data-reveal>
+          <span class="step-num">01</span>
+          <div><h4>Baseline</h4><p>All four measures at rest, plus STAI-6, GAD-7 and PHQ-9. No device activity.</p></div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">02</span>
+          <div><h4>Ramp</h4><p>Cooling and vibration rise from minimum intensity over several seconds. Never sudden onset.</p></div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">03</span>
+          <div><h4>Check-in</h4><p>Brief subjective check at the session midpoint.</p></div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">04</span>
+          <div><h4>Guardrail</h4><p>If GSR rises or HRV falls, intensity is reduced immediately — stress-response trajectory aborted.</p></div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">05</span>
+          <div><h4>Post</h4><p>Repeat measures and all three questionnaires. Sham condition runs on a separate occasion.</p></div>
+        </li>
+      </ol>
+
+      <div class="proto-cards">
+        <article class="proto-card" data-reveal>
+          <span class="card-tag">Aim 2 · Human</span>
+          <h3>Within-subject pilot</h3>
+          <p>
+            8–10 participants, each comparing device-on against a short sham condition,
+            with state anxiety and mood measured before and after. Within-subject design
+            maximises evidentiary value per participant; this is pilot data, not a powered
+            trial.
+          </p>
+          <div class="pill-row"><span>8–10 n</span><span>device-on vs sham</span><span>GAD-7 · PHQ-9</span></div>
+        </article>
+
+        <article class="proto-card" data-reveal>
+          <span class="card-tag">Aim 3 · Exploratory</span>
+          <h3>THP-1 inflammation arm</h3>
+          <p>
+            Elevated IL-6 and TNF-α are reported in a subset of people with depression.
+            PMA-differentiated THP-1 cells, LPS-stimulated at 100 ng/mL, are treated with
+            carbachol and norepinephrine as proxies for vagal and sympathetic activation,
+            then assayed by ELISA at 6 and 24 hours.
+          </p>
+          <div class="pill-row"><span>TNF-α</span><span>IL-1β</span><span>IL-6</span><span>IL-10</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 07 ROADMAP ═══════════ -->
+<section class="section roadmap" id="roadmap">
+  <div class="wrap">
+    <header class="sec-head split">
+      <span class="kicker" data-reveal>07 — Roadmap</span>
+      <h2 class="h2" data-reveal>Twelve months,<br /><span class="serif em">seven</span> phases.</h2>
+    </header>
+
+    <div class="timeline">
+      <div class="tl-line"><i data-tl-fill></i></div>
+      <div class="tl-items">
+        <div class="tl-item" data-reveal><span class="tl-m">M1–3</span><h4>Engineering &amp; fabrication</h4><p>Frame printed with 8 + 4 node pockets; both copper straps and four Peltiers bench-validated; tragus actuator pad-mounted.</p></div>
+        <div class="tl-item" data-reveal><span class="tl-m">M2–4</span><h4>Safety &amp; sensing</h4><p>Thermal cutoff and session timer validated; PPG, GSR and respiration array integrated and calibrated.</p></div>
+        <div class="tl-item" data-reveal><span class="tl-m">M4–6</span><h4>Parameter sweep</h4><p>Vibration intensity, cooling temperature and duration swept against physiology; questionnaire protocol fixed.</p></div>
+        <div class="tl-item" data-reveal><span class="tl-m">M5–8</span><h4>Pilot study</h4><p>8–10 participant within-subject comparison of autonomic measures, state anxiety and mood.</p></div>
+        <div class="tl-item" data-reveal><span class="tl-m">M5–8</span><h4>Inflammation arm</h4><p>THP-1 pharmacological proxy experiments completed; ELISA data analysed.</p></div>
+        <div class="tl-item" data-reveal><span class="tl-m">M9–11</span><h4>Analysis &amp; write-up</h4><p>Statistics, figures, tables, and the research paper draft.</p></div>
+        <div class="tl-item" data-reveal><span class="tl-m">M12</span><h4>ISEF submission</h4><p>Abstract, research plan, display board and presentation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 RESOURCES ═══════════ -->
+<section class="section resources" id="resources">
+  <div class="wrap">
+    <header class="sec-head split">
+      <span class="kicker" data-reveal>08 — Resources</span>
+      <h2 class="h2" data-reveal>What it costs<br />to <span class="serif em">find out</span>.</h2>
+    </header>
+
+    <div class="budget">
+      <div class="budget-total" data-reveal>
+        <span class="bt-label">TOTAL ESTIMATE</span>
+        <div class="bt-num">$<span data-count="1937">0</span></div>
+        <span class="bt-note">Cell biology is 70% of it. The hardware is not the expensive part of asking a good question.</span>
+      </div>
+
+      <div class="budget-rows" data-reveal>
+        <div class="brow"><span class="bname">Cell biology</span><span class="bval">$1,360</span><i class="bbar" style="--w:100%"></i></div>
+        <div class="brow"><span class="bname">Electronics</span><span class="bval">$162</span><i class="bbar" style="--w:11.9%"></i></div>
+        <div class="brow"><span class="bname">Hardware</span><span class="bval">$115</span><i class="bbar" style="--w:8.5%"></i></div>
+        <div class="brow"><span class="bname">Materials</span><span class="bval">$100</span><i class="bbar" style="--w:7.4%"></i></div>
+        <div class="brow"><span class="bname">Human subjects</span><span class="bval">$100</span><i class="bbar" style="--w:7.4%"></i></div>
+        <div class="brow"><span class="bname">Other</span><span class="bval">$100</span><i class="bbar" style="--w:7.4%"></i></div>
+      </div>
+    </div>
+    <p class="micro" data-reveal>
+      Assumes access to institutional cell-culture facilities through the sponsoring school
+      or mentor laboratory. No animal experiments are budgeted.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ 09 LIMITS ═══════════ -->
+<section class="section limits" id="limits">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="kicker" data-reveal>09 — The line we don't cross</span>
+      <h2 class="h2" data-reveal>What this is.<br />What it <span class="serif em">isn't</span>.</h2>
+    </header>
+
+    <div class="limits-grid">
+      <div class="limit-col is" data-reveal>
+        <h3><span class="lc-mark ok">✓</span> We claim</h3>
+        <ul>
+          <li>A feasibility-stage prototype combining two stimulation sites in one wearable</li>
+          <li>A non-electrical modality at a site with direct vibrotactile precedent</li>
+          <li>A design scoped to test whether autonomic physiology and self-reported anxiety shift measurably</li>
+          <li>Four independent channels reported together, including the ones that disagree</li>
+        </ul>
+      </div>
+
+      <div class="limit-col not" data-reveal>
+        <h3><span class="lc-mark no">✕</span> We do not claim</h3>
+        <ul>
+          <li>That this treats, cures or prevents depression or anxiety</li>
+          <li>That it replaces therapy, medication or crisis care</li>
+          <li>Pain relief of any kind</li>
+          <li>Readiness for real patients outside an approved pilot</li>
+          <li>That cooling works through vagal activation — that is an open question</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ethics" data-reveal>
+      <div><span>Human subjects</span><p>ISEF SRC pre-approval before any data collection; informed consent; participants told the device is investigational. Anyone screening positive for severe depression or suicidal ideation is excluded and referred to clinical care.</p></div>
+      <div><span>Device safety</span><p>No current to the body. Hardware thermal cutoff independent of software, enforced session maximum, physical kill switch.</p></div>
+      <div><span>Cell work</span><p>THP-1 line, BSL-1, no human tissue, supervised laboratory setting.</p></div>
+      <div><span>Animals</span><p>No vertebrate animal experiments are proposed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 10 REFERENCES ═══════════ -->
+<section class="section refs" id="refs">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="kicker" data-reveal>10 — References</span>
+      <h2 class="h2" data-reveal>Selected<br /><span class="serif em">sources</span>.</h2>
+    </header>
+
+    <ol class="ref-list">
+      <li data-reveal>Tracey KJ. <em>The inflammatory reflex.</em> Nature. 2002;420(6917):853–859.</li>
+      <li data-reveal>Pavlov VA, Tracey KJ. <em>The vagus nerve and the inflammatory reflex — linking immunity and metabolism.</em> Nat Rev Endocrinol. 2012;8(12):743–754.</li>
+      <li data-reveal>Koopman FA et al. <em>Vagus nerve stimulation inhibits cytokine production and attenuates disease severity in rheumatoid arthritis.</em> PNAS. 2016;113(29):8284–8289.</li>
+      <li data-reveal>Chavan SS et al. <em>Vibrotactile stimulation of the auricular branch of the vagus modulates TNF, IL-6 and IL-1β and reduces disease severity in rheumatoid arthritis.</em> Feinstein Institute / University of Amsterdam pilot studies.</li>
+      <li data-reveal>Bilateral transcutaneous auricular vagus nerve stimulation for the treatment of insomnia in breast cancer. <em>Scientific Reports.</em> 2025.</li>
+      <li data-reveal>Effects of cold-water immersion on health and wellbeing: systematic review and meta-analysis. PMC. 2025.</li>
+      <li data-reveal>Improved mood following cold-water immersion: comparison of differing exposure durations. <em>Lifestyle Medicine.</em> 2026.</li>
+      <li data-reveal>Effect of low-frequency sound vibration on acute stress response in university students — pilot RCT. PMC. 2022.</li>
+      <li data-reveal>Physiological monitoring of sound-based relaxation using binaural audio and vibroacoustic stimulation. PMC. 2026.</li>
+      <li data-reveal>Sanders VM, Straub RH. <em>Norepinephrine, the β-adrenergic receptor, and immunity.</em> Brain Behav Immun. 2002;16(4):290–332.</li>
+    </ol>
+    <p class="micro" data-reveal>A complete annotated bibliography is available on request.</p>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-mark">WCVS</div>
+    <div class="foot-grid">
+      <div>
+        <span class="foot-lab">Project</span>
+        <p>Wearable Cryothermal-Vibrotactile Neuromodulation System</p>
+      </div>
+      <div>
+        <span class="foot-lab">Filed</span>
+        <p>Regeneron ISEF Research Proposal<br />Biomedical Engineering · Oct 2026</p>
+      </div>
+      <div>
+        <span class="foot-lab">Status</span>
+        <p class="foot-status"><i></i>Feasibility-stage prototype<br />Not a medical device · No therapeutic claims</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WCVS Project</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
