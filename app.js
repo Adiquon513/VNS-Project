@@ -811,6 +811,18 @@
     io.observe(root);
   })();
 
+  /* ── build photos ────────────────────────────────────── */
+  (function shots() {
+    $$('.shot img').forEach(function (img) {
+      var mark = function () {
+        var fig = img.parentNode && img.parentNode.parentNode;
+        if (fig && fig.classList) fig.classList.add('is-pending');
+      };
+      img.addEventListener('error', mark);
+      if (img.complete && img.naturalWidth === 0) mark();
+    });
+  })();
+
   /* ── timeline fill ───────────────────────────────────── */
   (function timeline() {
     var line = $('.timeline');

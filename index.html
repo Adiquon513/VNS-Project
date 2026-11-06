@@ -65,8 +65,9 @@
     <a href="#device" data-menu-link><i>04</i> Device</a>
     <a href="#readout" data-menu-link><i>05</i> Readout</a>
     <a href="#protocol" data-menu-link><i>06</i> Protocol</a>
-    <a href="#limits" data-menu-link><i>07</i> Limits</a>
-    <a href="#refs" data-menu-link><i>08</i> References</a>
+    <a href="#build" data-menu-link><i>07</i> Build log</a>
+    <a href="#limits" data-menu-link><i>08</i> Limits</a>
+    <a href="#refs" data-menu-link><i>09</i> References</a>
   </div>
 </div>
 
@@ -651,11 +652,177 @@
   </div>
 </section>
 
-<!-- ═══════════ 07 LIMITS ═══════════ -->
+<!-- ═══════════ 07 BUILD LOG ═══════════ -->
+<section class="section build" id="build">
+  <div class="wrap">
+    <header class="sec-head split">
+      <span class="kicker" data-reveal>07 — The build log</span>
+      <h2 class="h2" data-reveal>Every version<br />taught us <span class="serif em">something</span>.</h2>
+      <p class="lede narrow" data-reveal>
+        Two housings, two cooling strategies, and the bench work in between. The pumped
+        water loop and the blown-air loop were both dropped — the frame on this page
+        carries cold on copper straps, with no fluid path and no blower.
+      </p>
+    </header>
+
+    <div class="build-grid">
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/01-sketch-pack.jpg" alt="Pencil sketch of the first cooling-pack layout with bays labelled water tank, pump and battery." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">01 — Sketch 01 · Pack layout</span>
+          <p>First pack layout: water tank and pump in the top bays, battery below, in a case 3.75 in wide and 1.60 in thick.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/02-prototype-01.jpg" alt="Black 3D-printed housing with three open compartments sitting on a workbench." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">02 — Prototype 01 · Water tank</span>
+          <p>The first housing, printed from that sketch. Water, battery and a peristaltic pump were meant to live inside it, pushing chilled water through tubes across the back.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/03-teardown.jpg" alt="The same black housing, broken open along its layer lines, showing the inner compartments." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">03 — Teardown · Prototype 01</span>
+          <p>Taking the first housing apart. It printed as one piece, so reaching anything inside meant breaking it open.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/04-prototype-02.jpg" alt="Blue printed housing holding a peristaltic pump head and a small driver board in separate bays." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">04 — Prototype 02 · Pump housing</span>
+          <p>The blue revision: peristaltic pump and driver in their own bays, pump head left exposed so tubing could be swapped without opening the case.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/05-reservoir.jpg" alt="An aluminium block with machined channels, held against a vise." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">05 — Milling · Aluminium reservoir</span>
+          <p>Cutting the cold-side reservoir from aluminium bar and checking the fit in the vise.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/06-peltier-test.jpg" alt="Peltier modules on gold heatsinks, wired to an 18650 cell and a small driver board." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">06 — Bench test · Peltier junctions</span>
+          <p>TEC modules on heatsinks, driven from 18650 cells — measuring how cold the cold side actually got before committing to a cooling strategy.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/07-peltier-failure.jpg" alt="A cracked Peltier module with its ceramic face split away, surrounded by fragments." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">07 — Failure · Peltier module</span>
+          <p>One of the modules after it cracked: the ceramic substrate split clean away from the element.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/08-sketch-airflow.jpg" alt="Notebook page sketching airflow down tubes past a fan, heatsink and TEC." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">08 — Sketch 02 · Air through tubes</span>
+          <p>The second cooling concept drops the water: a fan pushes air through TPE tubes past the TECs and heatsinks, with aluminium spreading cold to the contact points.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/09-sketch-tube-holders.jpg" alt="Spiral-notebook pencil sketch of a tube holder drawn in perspective." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">09 — Sketch 03 · Tube holders</span>
+          <p>Working out the tube holders — how the tubes would sit against the body and clip into the frame.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/10-cad-fan-adapters.jpg" alt="Slicer window showing two small barbed tube adapters laid out on the print bed." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">10 — CAD · Tube-to-blower adapters</span>
+          <p>Slicing the adapters that joined the tubes to the blower outlet once the design moved to air cooling: barbed fittings, printed flat.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/11-tube-trials.jpg" alt="Four black printed tube sections of different profiles lined up on a white chair." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">11 — Tube trials · Four profiles</span>
+          <p>Four printed tube sections, compared for shape and how each would sit against the back.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/12-ear-throat-rig.jpg" alt="A person wearing a formed metal frame holding an in-ear piece and a contact below the jaw." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">12 — Prototype · Ear and throat rig</span>
+          <p>The first ear and vocal-cord rig: a formed frame holding an in-ear piece and a contact over the throat, built to test placement before anything was wearable.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/13-sensor-strap.jpg" alt="Blue watch strap with a red printed clip carrying sensor leads out to a board." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">13 — Sensing · Sensor holder</span>
+          <p>The sensor-holder design: a printed clip that snaps over a strap and carries the leads out to the board.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/14-nodes.jpg" alt="Coin vibration motors soldered to coloured leads, held in helping-hands clamps." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">14 — Assembly · Vibration nodes</span>
+          <p>Coin ERM motors with leads soldered on by hand, checked one at a time before they go into the frame.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/15-adrian.jpg" alt="Adrian in safety glasses, sitting at a workbench." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">15 — Adrian · Co-founder</span>
+          </figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame">
+            <img src="assets/build/16-justin.jpg" alt="Justin soldering a vibration node at a bench, laptop showing session traces beside him." loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="shot-tag">16 — Justin · Co-founder</span>
+          <p>Soldering a node with the session traces already running on the laptop.</p>
+          </figcaption>
+        </figure>
+    </div>
+
+    <p class="micro" data-reveal>
+      Photos from our own build log. Everything above is a step on the way to the current
+      frame, not a claim about what the device is now.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ 08 LIMITS ═══════════ -->
 <section class="section limits" id="limits">
   <div class="wrap">
     <header class="sec-head">
-      <span class="kicker" data-reveal>07 — The line we don't cross</span>
+      <span class="kicker" data-reveal>08 — The line we don't cross</span>
       <h2 class="h2" data-reveal>What this is.<br />What it <span class="serif em">isn't</span>.</h2>
     </header>
 
@@ -691,11 +858,11 @@
   </div>
 </section>
 
-<!-- ═══════════ 08 REFERENCES ═══════════ -->
+<!-- ═══════════ 09 REFERENCES ═══════════ -->
 <section class="section refs" id="refs">
   <div class="wrap">
     <header class="sec-head">
-      <span class="kicker" data-reveal>08 — References</span>
+      <span class="kicker" data-reveal>09 — References</span>
       <h2 class="h2" data-reveal>Selected<br /><span class="serif em">sources</span>.</h2>
     </header>
 
