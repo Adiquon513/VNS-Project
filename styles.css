@@ -1296,6 +1296,7 @@ body::before {
     radial-gradient(54% 46% at 92% 6%,  rgba(10, 78, 112, 0.5) 0%, rgba(10, 78, 112, 0) 62%),
     radial-gradient(60% 54% at 88% 82%, rgba(8, 96, 86, 0.42) 0%, rgba(8, 96, 86, 0) 66%),
     radial-gradient(54% 50% at 4% 92%,  rgba(104, 24, 74, 0.42) 0%, rgba(104, 24, 74, 0) 66%),
+    linear-gradient(180deg, rgba(6, 5, 13, 0.78) 0%, rgba(6, 5, 13, 0) 24%),
     linear-gradient(168deg, #0a0814 0%, #070612 46%, #0b0716 100%);
 }
 
@@ -1412,7 +1413,11 @@ footer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var
     radial-gradient(430px circle at var(--gx, 50%) var(--gy, -10%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 74%);
 }
 
+/* phone: stat cards stack, captions keep their line breaks */
 @media (max-width: 720px) {
   .ambient i { filter: blur(70px); opacity: 0.26; }
   #nav.solid { left: 8px; right: 8px; }
+  .stat { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .stat-cap br { display: block; }
+  .stat-cap { margin-top: 2px; }
 }
