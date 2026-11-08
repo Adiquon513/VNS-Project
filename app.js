@@ -107,7 +107,7 @@
           vx: (Math.random() - 0.5) * 0.16,
           vy: (Math.random() - 0.5) * 0.16,
           r: Math.random() * 1.5 + 0.5,
-          c: Math.random() > 0.72 ? '108,83,242' : '20,150,160'
+          c: Math.random() > 0.72 ? '155,140,255' : '63,240,210'
         });
       }
     }
@@ -149,7 +149,7 @@
       for (var i = 0; i < parts.length; i++) {
         ctx.beginPath();
         ctx.arc(parts[i].x, parts[i].y, parts[i].r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(20, 150, 160, 0.3)';
+        ctx.fillStyle = 'rgba(63,240,210,0.3)';
         ctx.fill();
       }
     }
@@ -206,7 +206,7 @@
     for (var k = 0; k < 8; k++) {
       var ny = 150 + k * 72;
       var grp = el('g', { class: 'rig-node-group', style: 'animation-delay:' + (k * 0.18) + 's' });
-      grp.appendChild(el('circle', { cx: cx, cy: ny, r: 12, class: 'node-halo', stroke: 'rgba(20, 150, 160, .32)' }));
+      grp.appendChild(el('circle', { cx: cx, cy: ny, r: 12, class: 'node-halo', stroke: 'rgba(63,240,210,.32)' }));
       grp.appendChild(el('circle', { cx: cx, cy: ny, r: 4.4, class: 'node' }));
       g.appendChild(grp);
     }
@@ -216,9 +216,9 @@
       var ag = el('g', { class: 'rig-node-group', style: 'animation-delay:' + (j * 0.3 + 0.2) + 's' });
       ag.appendChild(el('line', {
         x1: cx + p[0], y1: p[1], x2: cx, y2: p[1],
-        stroke: 'rgba(20, 150, 160, .24)', 'stroke-width': '1'
+        stroke: 'rgba(63,240,210,.24)', 'stroke-width': '1'
       }));
-      ag.appendChild(el('circle', { cx: cx + p[0], cy: p[1], r: 11, class: 'node-halo', stroke: 'rgba(20, 150, 160, .3)' }));
+      ag.appendChild(el('circle', { cx: cx + p[0], cy: p[1], r: 11, class: 'node-halo', stroke: 'rgba(63,240,210,.3)' }));
       ag.appendChild(el('circle', { cx: cx + p[0], cy: p[1], r: 4.2, class: 'node' }));
       g.appendChild(ag);
     });
@@ -231,7 +231,7 @@
         class: 'rig-wing'
       }));
       pg.appendChild(el('rect', { x: wx - 13, y: 22, width: 26, height: 30, rx: 9, class: 'rig-pad' }));
-      pg.appendChild(el('circle', { cx: wx, cy: 37, r: 5, fill: '#6c53f2' }));
+      pg.appendChild(el('circle', { cx: wx, cy: 37, r: 5, fill: '#9b8cff' }));
       g.appendChild(pg);
     });
 
@@ -388,30 +388,30 @@
         var ty = 200 + i * 37;
         g.appendChild(mk('line', {
           x1: 316, y1: ty, x2: 344, y2: ty,
-          stroke: 'rgba(26, 23, 48, 0.285)', 'stroke-width': '1'
+          stroke: 'rgba(242,239,233,.15)', 'stroke-width': '1'
         }));
       }
       for (var n = 0; n < 8; n++) {
         var ny = 214 + n * 48;
         g.appendChild(mk('circle', {
           cx: 330, cy: ny, r: 8, fill: 'none',
-          stroke: 'rgba(108, 83, 242, .30)'
+          stroke: 'rgba(168,140,255,.30)'
         }));
         g.appendChild(mk('circle', {
-          cx: 330, cy: ny, r: 3.2, fill: '#6c53f2', opacity: '0.9'
+          cx: 330, cy: ny, r: 3.2, fill: '#a88cff', opacity: '0.9'
         }));
       }
       [[-34, 302], [34, 302], [-34, 490], [34, 490]].forEach(function (p) {
         g.appendChild(mk('line', {
           x1: 330 + p[0], y1: p[1], x2: 330, y2: p[1],
-          stroke: 'rgba(108, 83, 242, .22)', 'stroke-width': '1'
+          stroke: 'rgba(168,140,255,.22)', 'stroke-width': '1'
         }));
         g.appendChild(mk('circle', {
           cx: 330 + p[0], cy: p[1], r: 7, fill: 'none',
-          stroke: 'rgba(108, 83, 242, .30)'
+          stroke: 'rgba(168,140,255,.30)'
         }));
         g.appendChild(mk('circle', {
-          cx: 330 + p[0], cy: p[1], r: 2.8, fill: '#6c53f2', opacity: '0.9'
+          cx: 330 + p[0], cy: p[1], r: 2.8, fill: '#a88cff', opacity: '0.9'
         }));
       });
     })();
@@ -587,8 +587,8 @@
       var rad = Math.min(w, h) * (0.42 + regulation * 0.1);
       var grd = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad);
       var hot = 1 - regulation;
-      grd.addColorStop(0, 'rgba(' + Math.round(lerp(20, 214, hot)) + ',' + Math.round(lerp(150, 70, hot)) + ',' + Math.round(lerp(160, 44, hot)) + ',' + (0.10 + regulation * 0.06).toFixed(3) + ')');
-      grd.addColorStop(1, 'rgba(255,255,255,0)');
+      grd.addColorStop(0, 'rgba(' + Math.round(lerp(63, 255, hot)) + ',' + Math.round(lerp(240, 74, hot)) + ',' + Math.round(lerp(210, 46, hot)) + ',' + (0.10 + regulation * 0.06).toFixed(3) + ')');
+      grd.addColorStop(1, 'rgba(5,6,10,0)');
       ctx.fillStyle = grd;
       ctx.fillRect(0, 0, w, h);
 
@@ -614,9 +614,9 @@
         p.y = lerp(p.y, ty, 0.02 + 0.05 * speed * 0.2);
 
         var col = regulation;
-        var rr = Math.round(lerp(214, 20, col));
-        var gg = Math.round(lerp(70, 150, col));
-        var bb = Math.round(lerp(44, 160, col));
+        var rr = Math.round(lerp(255, 63, col));
+        var gg = Math.round(lerp(74, 240, col));
+        var bb = Math.round(lerp(46, 210, col));
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * (1 + regulation * 0.25), 0, Math.PI * 2);

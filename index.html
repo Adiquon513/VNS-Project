@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="dark" />
 <title>WCVS — The Autonomic Bridge</title>
 <meta name="description" content="A wearable cryothermal–vibrotactile neuromodulation system exploring non-pharmacological support for depression and anxiety. Feasibility-stage prototype and research proposal." />
-<meta name="theme-color" content="#f4effa" />
+<meta name="theme-color" content="#05060a" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="WCVS — The Autonomic Bridge" />
 <meta property="og:description" content="Dual-site, non-electrical neuromodulation for the autonomic side of depression and anxiety. A feasibility-stage prototype." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4effa'/%3E%3Cpath d='M16 5v22' stroke='%231fa79a' stroke-width='2'/%3E%3Ccircle cx='16' cy='11' r='3' fill='%231fa79a'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%236c53f2'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Cpath d='M16 5v22' stroke='%233ff0d2' stroke-width='2'/%3E%3Ccircle cx='16' cy='11' r='3' fill='%233ff0d2'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%239b8cff'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -280,8 +280,8 @@
         <svg viewBox="0 0 640 720" id="mechSvg">
           <defs>
             <linearGradient id="gTrace" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#1fa79a" />
-              <stop offset="1" stop-color="#6c53f2" />
+              <stop offset="0" stop-color="#3ff0d2" />
+              <stop offset="1" stop-color="#9b8cff" />
             </linearGradient>
             <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="4" result="b" />
@@ -290,30 +290,30 @@
           </defs>
 
           <!-- ear -->
-          <g class="ear" stroke="rgba(26, 23, 48, 0.665)" fill="none" stroke-width="1.2">
+          <g class="ear" stroke="rgba(242,239,233,.35)" fill="none" stroke-width="1.2">
             <path d="M112 62c30 0 46 18 46 40s-14 38-30 46c-12 6-22 2-24-8" />
             <path d="M118 78c18 0 28 12 28 26s-10 24-22 30" />
             <path d="M126 94c8 0 12 6 12 12s-5 10-10 12" />
-            <circle cx="112" cy="96" r="4" fill="#1fa79a" stroke="none" />
-            <circle cx="112" cy="96" r="12" fill="none" stroke="rgba(20, 150, 160, .45)" />
+            <circle cx="112" cy="96" r="4" fill="#3ff0d2" stroke="none" />
+            <circle cx="112" cy="96" r="12" fill="none" stroke="rgba(63,240,210,.45)" />
           </g>
           <text x="112" y="146" class="svg-lab">TRAGUS</text>
           <text x="112" y="162" class="svg-lab dim">ABVN</text>
 
           <!-- brainstem -->
           <g class="brain" opacity=".9">
-            <rect x="288" y="86" width="132" height="64" rx="32" fill="rgba(108, 83, 242, .06)" stroke="rgba(108, 83, 242, .35)" />
+            <rect x="288" y="86" width="132" height="64" rx="32" fill="rgba(155,140,255,.06)" stroke="rgba(155,140,255,.35)" />
             <text x="354" y="116" class="svg-lab mid" text-anchor="middle">NTS</text>
             <text x="354" y="132" class="svg-lab mid dim" text-anchor="middle">brainstem</text>
           </g>
 
           <!-- spine -->
           <g class="spine">
-            <line x1="330" y1="196" x2="330" y2="608" stroke="rgba(26, 23, 48, 0.342)" stroke-width="1" />
+            <line x1="330" y1="196" x2="330" y2="608" stroke="rgba(242,239,233,.18)" stroke-width="1" />
             <g id="spineTicks"></g>
             <text x="330" y="188" class="svg-lab mid" text-anchor="middle">T1</text>
             <text x="330" y="628" class="svg-lab mid" text-anchor="middle">T12</text>
-            <text x="360" y="660" class="svg-lab" fill="rgba(26, 23, 48, 0.532)">THORACIC SYMPATHETIC CHAIN</text>
+            <text x="360" y="660" class="svg-lab" fill="rgba(242,239,233,.28)">THORACIC SYMPATHETIC CHAIN</text>
           </g>
 
           <!-- celiac / spleen -->
@@ -325,9 +325,9 @@
 
           <!-- macrophage -->
           <g class="mac" transform="translate(512 664)">
-            <circle r="34" fill="rgba(20, 150, 160, .04)" stroke="rgba(20, 150, 160, .3)" />
-            <circle cx="-10" cy="-8" r="5" fill="rgba(20, 150, 160, .5)" />
-            <circle cx="10" cy="6" r="4" fill="rgba(20, 150, 160, .35)" />
+            <circle r="34" fill="rgba(63,240,210,.04)" stroke="rgba(63,240,210,.3)" />
+            <circle cx="-10" cy="-8" r="5" fill="rgba(63,240,210,.5)" />
+            <circle cx="10" cy="6" r="4" fill="rgba(63,240,210,.35)" />
             <text y="54" class="svg-lab mid" text-anchor="middle">MACROPHAGE · α7nAChR</text>
           </g>
 
@@ -338,7 +338,7 @@
             <path class="trace" id="t3" d="M346 372c86 8 132 82 150 154" stroke="url(#gTrace)" />
             <path class="trace" id="t4" d="M512 588v40" stroke="url(#gTrace)" />
           </g>
-          <circle id="pulse" r="5" fill="#1fa79a" filter="url(#soft)" />
+          <circle id="pulse" r="5" fill="#3ff0d2" filter="url(#soft)" />
         </svg>
 
         <div class="fig-readout">
