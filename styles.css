@@ -694,7 +694,7 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
 
 /* ── device (pinned) ───────────────────────────────────── */
 .device { position: relative; z-index: 1; }
-.pin-wrap { position: relative; padding: clamp(60px, 9vh, 100px) 0 clamp(28px, 5vh, 56px); }
+.pin-wrap { position: relative; padding: clamp(90px, 13vh, 168px) 0 clamp(28px, 5vh, 56px); }
 .pin-stage {
   display: flex; flex-direction: column;
   background: linear-gradient(180deg, rgba(12, 15, 24, 0.4), rgba(var(--ink-rgb), 0.9));
