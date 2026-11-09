@@ -9,3 +9,10 @@ Thumbs.db
 /agent/
 /data/
 /skills/
+
+# local secrets — keys belong in Sites → Secrets, never in git
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
