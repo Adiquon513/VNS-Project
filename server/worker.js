@@ -254,6 +254,9 @@ export default {
 
     if (path === '/api/checkout') return checkoutRoute(request, env, url);
     if (path === '/api/entitlement') return entitlementRoute(request, env);
+    /* Unknown API paths must not fall through to the gate page: a
+       webhook poster that gets HTML 200 stops retrying. */
+    if (path.startsWith('/api/')) return json({ error: 'not_found' }, 404);
 
     if (mode === 'off') return asset(request, env, path);
 

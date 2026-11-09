@@ -189,6 +189,12 @@ await test('a tampered expiry is refused', async () => {
   assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /This report is \$3/);
 });
 
+await test('unknown API paths 404 instead of returning the gate page', async () => {
+  const res = await call(makeEnv(), '/api/stripe/webhook', { method: 'POST' });
+  assert.equal(res.status, 404);
+  assert.equal((await res.json()).error, 'not_found');
+});
+
 await test('a garbage cookie is just not entitled', async () => {
   const env = makeEnv();
   assert.match(
