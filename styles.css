@@ -1509,12 +1509,22 @@ html[data-mode="light"] .hero-fig img { filter: none; }
 
 /* ── the switch ─────────────────────────────────────────── */
 .mode-btn {
-  display: grid; place-items: center;
-  width: 34px; height: 34px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 13px; flex: 0 0 auto;
   border-radius: 100px;
   border: 1px solid var(--line2);
+  background: rgba(var(--glass-rgb), 0.05);
   color: rgba(var(--text-rgb), 0.82);
+  font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
   transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+/* the word follows the mode without waiting on JS */
+.mode-label .lab-light { display: none; }
+html[data-mode="light"] .mode-label .lab-dark { display: none; }
+html[data-mode="light"] .mode-label .lab-light { display: inline; }
+@media (max-width: 375px) {
+  .mode-btn { width: 34px; padding: 0; }
+  .mode-label { display: none; }
 }
 .mode-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .mode-btn .ico-sun { display: block; }
