@@ -694,17 +694,16 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
 
 /* ── device (pinned) ───────────────────────────────────── */
 .device { position: relative; z-index: 1; }
-.pin-wrap { position: relative; }
+.pin-wrap { position: relative; padding: clamp(60px, 9vh, 100px) 0 clamp(28px, 5vh, 56px); }
 .pin-stage {
-  position: sticky; top: 0; height: 100vh; height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
-  overflow: hidden;
+  display: flex; flex-direction: column;
   background: linear-gradient(180deg, rgba(12, 15, 24, 0.4), rgba(var(--ink-rgb), 0.9));
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: clamp(30px, 5vh, 52px) 0 clamp(16px, 3vh, 26px);
 }
 .pin-head {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
-  padding-top: clamp(70px, 10vh, 100px);
+  padding-top: 0;
   margin-bottom: clamp(20px, 3vh, 40px);
   flex: 0 0 auto;
 }
@@ -712,14 +711,39 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
 .pin-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .pin-meta > span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--faint); }
 .pin-dots { display: flex; gap: 6px; }
-.pin-dots i { width: 22px; height: 2px; background: rgba(var(--text-rgb), 0.15); transition: background 0.4s ease; }
-.pin-dots i.on { background: var(--accent); }
+.pin-dots button { width: 22px; height: 2px; padding: 0; border: 0; background: rgba(var(--text-rgb), 0.15); transition: background 0.4s ease; cursor: pointer; }
+.pin-dots button.on { background: var(--accent); }
 
+/* the gallery moves sideways; the page keeps moving down past it */
 .device-track {
   display: flex; gap: clamp(14px, 2vw, 28px);
-  padding: 0 clamp(20px, 5vw, 64px);
-  width: max-content;
-  will-change: transform;
+  padding: 0 clamp(20px, 5vw, 64px) 6px;
+  width: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(20px, 5vw, 64px);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.device-track::-webkit-scrollbar { display: none; }
+.device-track:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+.device-track.dragging { cursor: grabbing; scroll-snap-type: none; }
+.device-track.dragging .panel { pointer-events: none; }
+.panel { scroll-snap-align: center; }
+
+.pin-arrows { display: flex; gap: 8px; }
+.pin-arrow {
+  width: 34px; height: 34px; border-radius: 100px;
+  border: 1px solid var(--line2); background: rgba(var(--glass-rgb), 0.05);
+  color: rgba(var(--text-rgb), 0.8);
+  font-size: 14px; line-height: 1; display: grid; place-items: center;
+  transition: color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+.pin-arrow:disabled { opacity: 0.32; cursor: default; }
+@media (hover: hover) {
+  .pin-arrow:hover:not(:disabled) { color: var(--bone); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 }
 .panel {
   width: min(520px, 76vw);

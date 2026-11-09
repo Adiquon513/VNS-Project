@@ -424,7 +424,7 @@
   </div>
 </section>
 
-<!-- ═══════════ 04 DEVICE (pinned horizontal) ═══════════ -->
+<!-- ═══════════ 04 DEVICE (sideways scroll) ═══════════ -->
 <section class="device" id="device">
   <div class="pin-wrap" data-pin>
     <div class="pin-stage">
@@ -434,12 +434,16 @@
           <h2 class="h2">Four subsystems.<br /><span class="serif em">One</span> garment.</h2>
         </div>
         <div class="pin-meta">
-          <span>SCROLL →</span>
-          <div class="pin-dots"><i class="on"></i><i></i><i></i><i></i></div>
+          <span>Drag or swipe →</span>
+          <div class="pin-arrows">
+            <button class="pin-arrow" type="button" data-pin-prev aria-label="Previous subsystem">←</button>
+            <button class="pin-arrow" type="button" data-pin-next aria-label="Next subsystem">→</button>
+          </div>
+          <div class="pin-dots" aria-hidden="true"><button class="on" type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button></div>
         </div>
       </div>
 
-      <div class="device-track" data-track>
+      <div class="device-track" data-track tabindex="0" role="group" aria-label="Four subsystems, scroll sideways">
         <article class="panel">
           <div class="panel-head"><span class="panel-num">01</span><span class="panel-kind">Cryothermal</span></div>
           <h3>Two braided<br />copper cold straps</h3>
