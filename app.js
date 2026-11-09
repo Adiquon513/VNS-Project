@@ -11,23 +11,27 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ── support link ────────────────────────────────────── */
-  /* Paste the Stripe payment link here, e.g.
-     var SUPPORT_URL = 'https://donate.stripe.com/xxxxxxxx';
-     While it is empty every [data-support] link stays hidden, so
-     the page never shows a button that goes nowhere. */
-  var SUPPORT_URL = '';
+  /* Where the Support link goes. The default posts to the
+     Worker's /api/checkout, which opens Stripe Checkout with a
+     pay-what-you-want price. Swap in a Stripe payment link
+     ('https://donate.stripe.com/…') if you ever prefer a static
+     URL. Set it to '' to hide every Support link. */
+  var SUPPORT_URL = '/api/checkout';
   (function support() {
     var links = $$('[data-support]');
     if (!links.length) return;
     var url = SUPPORT_URL.trim();
-    if (!/^https:\/\//.test(url)) {
+    if (!/^(https:\/\/|\/)/.test(url)) {
       links.forEach(function (a) { if (a.parentNode) a.parentNode.removeChild(a); });
       return;
     }
+    var external = /^https:\/\//.test(url);
     links.forEach(function (a) {
       a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
+      if (external) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
       a.removeAttribute('hidden');
     });
   })();
