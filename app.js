@@ -623,24 +623,25 @@
     if (reduce) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     var doc = document.documentElement;
+    /* the browser must not animate on top of our easing, or the two
+       fight each other and the page creeps along after the gesture */
+    doc.style.scrollBehavior = 'auto';
     var target = window.scrollY;
     var raf = null;
 
     function maxY() { return Math.max(0, doc.scrollHeight - window.innerHeight); }
     function clampY(v) { return v < 0 ? 0 : (v > maxY() ? maxY() : v); }
-    function jump(y) {
-      try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
-      catch (e) { window.scrollTo(0, y); }
-    }
+    function jump(y) { window.scrollTo(0, y); }
 
     function tick() {
-      var d = target - window.scrollY;
+      var y = window.scrollY;
+      var d = target - y;
       if (Math.abs(d) < 0.6) {
         if (d) jump(target);
         raf = null;
         return;
       }
-      jump(window.scrollY + d * 0.18);
+      jump(y + d * 0.2);
       raf = requestAnimationFrame(tick);
     }
 
