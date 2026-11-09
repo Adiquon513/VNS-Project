@@ -699,7 +699,7 @@ html:not(.js) .mech-steps li { opacity: 1; transform: none; margin-bottom: 24px;
   display: flex; flex-direction: column;
   background: linear-gradient(180deg, rgba(12, 15, 24, 0.4), rgba(var(--ink-rgb), 0.9));
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: clamp(30px, 5vh, 52px) 0 clamp(16px, 3vh, 26px);
+  padding: clamp(96px, 12vh, 142px) 0 clamp(16px, 3vh, 26px);
 }
 .pin-head {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
