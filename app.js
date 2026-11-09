@@ -10,6 +10,28 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* ── support link ────────────────────────────────────── */
+  /* Paste the Stripe payment link here, e.g.
+     var SUPPORT_URL = 'https://donate.stripe.com/xxxxxxxx';
+     While it is empty every [data-support] link stays hidden, so
+     the page never shows a button that goes nowhere. */
+  var SUPPORT_URL = '';
+  (function support() {
+    var links = $$('[data-support]');
+    if (!links.length) return;
+    var url = SUPPORT_URL.trim();
+    if (!/^https:\/\//.test(url)) {
+      links.forEach(function (a) { if (a.parentNode) a.parentNode.removeChild(a); });
+      return;
+    }
+    links.forEach(function (a) {
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.removeAttribute('hidden');
+    });
+  })();
+
   /* ── loader ──────────────────────────────────────────── */
   (function loader() {
     var el = $('#loader');
