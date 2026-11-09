@@ -151,6 +151,73 @@ aside, .aside { color: 0.62; }
   padding: clamp(90px, 13vh, 168px) 0;
 }
 
+/* ── chapter washes ──────────────────────────────────────
+   One plain, low-chroma band per chapter, feathered into the
+   page so the eye can tell where it is. Alphas stay low on
+   purpose: this is a tone under the text, not a colour block. */
+.crisis   { --wash: #b3715f; }
+.mech     { --wash: #8f86b8; }
+.evidence { --wash: #7f9f8e; }
+.device   { --wash: #7d97ab; }
+.readout  { --wash: #86a99a; }
+.protocol { --wash: #b39a72; }
+.build    { --wash: #b08a70; }
+.limits   { --wash: #8c93a4; }
+.refs     { --wash: #b3a68d; }
+
+.section, .device, .mech {
+  --wash-a-grad: color-mix(in srgb, var(--wash, #7f8fa3) 16%, transparent);
+  --wash-b-grad: color-mix(in srgb, var(--wash, #7f8fa3) 10%, transparent);
+  background-image:
+    radial-gradient(115% 80% at 6% 0%, var(--wash-a-grad), transparent 64%),
+    radial-gradient(95% 74% at 98% 100%, var(--wash-b-grad), transparent 68%);
+  background-repeat: no-repeat;
+}
+html[data-mode="light"] .section,
+html[data-mode="light"] .device,
+html[data-mode="light"] .mech {
+  --wash-a-grad: color-mix(in srgb, var(--wash, #6f7f93) 13%, transparent);
+  --wash-b-grad: color-mix(in srgb, var(--wash, #6f7f93) 8%, transparent);
+}
+
+/* ── photos between sections ─────────────────────────────
+   The build log is long; a few frames out of it sit in the
+   chapters they belong to so the page isn't only type. */
+.field-strip {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 1.4vw, 18px);
+  margin-top: clamp(34px, 5vw, 56px);
+}
+.field-strip.three { grid-template-columns: repeat(3, 1fr); }
+.field-strip figure {
+  margin: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--ink2);
+  transition: border-color 0.5s ease;
+}
+@media (hover: hover) { .field-strip figure:hover { border-color: var(--line2); } }
+.field-strip img {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  filter: saturate(0.78) contrast(1.02) brightness(0.95);
+  transition: filter 0.6s ease, transform 1s var(--ease);
+}
+html[data-mode="light"] .field-strip img { filter: saturate(0.9) contrast(1.02); }
+@media (hover: hover) {
+  .field-strip figure:hover img { transform: scale(1.03); filter: saturate(0.95) contrast(1.04); }
+}
+.field-strip figcaption {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--faint);
+  padding: 9px 12px 10px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+  .field-strip, .field-strip.three { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 460px) {
+  .field-strip.three { grid-template-columns: 1fr 1fr; }
+}
+
 .sec-head { margin-bottom: clamp(46px, 7vw, 88px); }
 .sec-head.split {
   display: grid;
