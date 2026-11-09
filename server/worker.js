@@ -1,22 +1,30 @@
 /* ============================================================
-   WCVS — Sites Worker (vnsajc.site)
+   WCVS — Sites Worker (vnsajc.site), simplified gate
 
-   The report is only served to buyers. Stripe Checkout is
-   created server-side so the secret key never reaches a
-   browser, and the D1 row — not the cookie, not the URL — is
-   the source of truth for access.
+   Serves the report only to buyers. Stripe Checkout is created
+   here, so the secret key never reaches a browser. There is no
+   database and no webhook: a buyer gets an HttpOnly cookie that
+   is an expiry timestamp signed with HMAC, and the Worker
+   verifies that signature on every request.
 
-   Bindings, set in Sites → Secrets / Storage:
-     STRIPE_SECRET_KEY      rk_test_… or rk_live_…   (server only)
-     STRIPE_WEBHOOK_SECRET  whsec_…                  (server only)
-     DB                     D1 database              (server/schema.sql)
-     PAYWALL_MODE           off | auto | on          (optional)
+   Bindings, set in Sites → Secrets:
+     STRIPE_SECRET_KEY  rk_test_… or rk_live_…   (required)
+     PAYWALL_SECRET     optional, see note below
+     PAYWALL_MODE       off | auto | on          (optional)
 
-   auto  — paywall on when both STRIPE_SECRET_KEY and DB exist,
-           off otherwise, so a half-configued deploy can never
-           take the site down.
-   off   — serve everything, no gate. This is how to remove it.
-   on    — always gate (checkout still needs the key).
+   PAYWALL_SECRET signs the access cookie. If unset the Stripe
+   key is used, which means rolling the Stripe key logs every
+   buyer out (they keep access only by buying again — so set
+   PAYWALL_SECRET if that matters).
+
+   auto  — gate when STRIPE_SECRET_KEY exists, open when it does
+           not, so a half-configued deploy cannot take the site
+           down. off — serve everything; this is how to remove
+           it. on — always gate.
+
+   Trade-off of this version: a refund cannot revoke access,
+   because nothing listens for the refund. The full version with
+   a D1 ledger and a verified webhook is commit 7da1401.
    ============================================================ */
 
 const MODE_FALLBACK = 'auto';
@@ -24,24 +32,18 @@ const PRICE_CENTS = 300;
 const CURRENCY = 'usd';
 const PRODUCT_NAME = 'WCVS — The Autonomic Bridge';
 const COOKIE_NAME = 'wcvs_access';
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+const COOKIE_DAYS = 365;
 const STRIPE_API = 'https://api.stripe.com/v1';
-const SIGNATURE_TOLERANCE = 300;
 
-/* Only these stay readable without paying. Everything else —
-   the report HTML, app.js, the 24 build-log photos — is gated
-   by default, so a new file is protected unless listed here. */
+/* Only these stay readable without paying. The report HTML,
+   app.js and all 24 photos are gated by default, so a new file
+   is protected unless added here. */
 const PUBLIC_PATHS = new Set(['/styles.css', '/gate.html', '/favicon.ico', '/robots.txt']);
 
 const encoder = new TextEncoder();
-
-/* ── small helpers ───────────────────────────────────────── */
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-
-function randomToken() {
-  return hex(crypto.getRandomValues(new Uint8Array(24)));
-}
 
 function equal(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
@@ -62,14 +64,10 @@ async function hmacHex(secret, message) {
   return hex(new Uint8Array(sig));
 }
 
-function json(body, status = 200, headers = {}) {
+function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      ...headers
-    }
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
   });
 }
 
@@ -90,8 +88,35 @@ function readCookie(request, name) {
   return null;
 }
 
+/* ── the access cookie: "<expiry ms>.<hmac>" ─────────────── */
+
+function cookieSecret(env) {
+  return env.PAYWALL_SECRET || env.STRIPE_SECRET_KEY || '';
+}
+
+async function issueToken(env) {
+  const expiry = String(Date.now() + COOKIE_DAYS * DAY_MS);
+  const sig = await hmacHex(cookieSecret(env), expiry);
+  return `${expiry}.${sig}`;
+}
+
+async function hasAccess(env, token) {
+  if (!token || !cookieSecret(env)) return false;
+  const cut = token.lastIndexOf('.');
+  if (cut <= 0) return false;
+
+  const expiry = token.slice(0, cut);
+  const sig = token.slice(cut + 1);
+  const when = Number(expiry);
+  if (!Number.isFinite(when) || when < Date.now()) return false;
+
+  return equal(sig, await hmacHex(cookieSecret(env), expiry));
+}
+
 function cookieHeader(token) {
-  return `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${COOKIE_MAX_AGE}`;
+  return `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${
+    COOKIE_DAYS * 86400
+  }`;
 }
 
 /* ── Stripe ──────────────────────────────────────────────── */
@@ -116,71 +141,9 @@ async function stripe(env, path, params, method = 'POST') {
   if (!res.ok) {
     const err = new Error((data.error && data.error.message) || `Stripe ${res.status}`);
     err.status = res.status;
-    err.code = data.error && data.error.code;
     throw err;
   }
   return data;
-}
-
-async function verifySignature(rawBody, header, secret) {
-  if (!header || !secret) return false;
-
-  let timestamp = null;
-  const signatures = [];
-  for (const part of header.split(',')) {
-    const [k, v] = part.split('=');
-    if (!k || !v) continue;
-    if (k.trim() === 't') timestamp = v.trim();
-    else if (k.trim() === 'v1') signatures.push(v.trim());
-  }
-  if (!timestamp || !signatures.length) return false;
-
-  const age = Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp));
-  if (!Number.isFinite(age) || age > SIGNATURE_TOLERANCE) return false;
-
-  const expected = await hmacHex(secret, `${timestamp}.${rawBody}`);
-  return signatures.some((sig) => equal(sig, expected));
-}
-
-/* ── entitlements (D1 is authoritative) ──────────────────── */
-
-async function isEntitled(env, token) {
-  if (!token || !env.DB) return false;
-  const row = await env.DB.prepare('SELECT status FROM entitlements WHERE token = ?').bind(token).first();
-  return !!row && row.status === 'active';
-}
-
-function paymentIntentOf(session) {
-  const pi = session.payment_intent;
-  if (!pi) return null;
-  return typeof pi === 'string' ? pi : pi.id || null;
-}
-
-async function grant(env, session) {
-  if (!env.DB || !session || !session.id) return null;
-
-  const email = (session.customer_details && session.customer_details.email) || null;
-
-  await env.DB.prepare(
-    `INSERT INTO entitlements (token, session_id, email, payment_intent, amount_total, status)
-     VALUES (?, ?, ?, ?, ?, 'active')
-     ON CONFLICT(session_id) DO NOTHING`
-  )
-    .bind(randomToken(), session.id, email, paymentIntentOf(session), session.amount_total ?? null)
-    .run();
-
-  const row = await env.DB.prepare('SELECT token FROM entitlements WHERE session_id = ?')
-    .bind(session.id)
-    .first();
-
-  return row ? row.token : null;
-}
-
-async function revoke(env, charge) {
-  const pi = charge && charge.payment_intent;
-  const id = typeof pi === 'string' ? pi : pi && pi.id;
-  if (!id || !env.DB) return;
-  await env.DB.prepare("UPDATE entitlements SET status = 'revoked' WHERE payment_intent = ?").bind(id).run();
 }
 
 /* ── routes ──────────────────────────────────────────────── */
@@ -189,7 +152,7 @@ function paywallMode(env) {
   const mode = String(env.PAYWALL_MODE || MODE_FALLBACK).toLowerCase();
   if (mode === 'off' || mode === 'open' || mode === 'disabled') return 'off';
   if (mode === 'on' || mode === 'enforce') return 'on';
-  return env.STRIPE_SECRET_KEY && env.DB ? 'on' : 'off';
+  return env.STRIPE_SECRET_KEY ? 'on' : 'off';
 }
 
 async function asset(request, env, path) {
@@ -211,10 +174,7 @@ async function asset(request, env, path) {
 
 async function gate(request, env) {
   const upstream = await env.ASSETS.fetch(
-    new Request(new URL('/gate.html', request.url), {
-      method: 'GET',
-      headers: request.headers
-    })
+    new Request(new URL('/gate.html', request.url), { method: 'GET', headers: request.headers })
   );
   if (upstream.status !== 200) {
     return new Response('This report is paid content.', { status: 402 });
@@ -228,11 +188,8 @@ async function gate(request, env) {
 
 async function checkoutRoute(request, env, url) {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  if (!env.STRIPE_SECRET_KEY || !env.DB) {
-    return json(
-      { error: 'not_configured', message: 'Payments are not switched on yet.' },
-      503
-    );
+  if (!env.STRIPE_SECRET_KEY) {
+    return json({ error: 'not_configured', message: 'Payments are not switched on yet.' }, 503);
   }
 
   const origin = url.origin;
@@ -247,8 +204,7 @@ async function checkoutRoute(request, env, url) {
       'line_items[0][price_data][unit_amount]': PRICE_CENTS,
       'line_items[0][price_data][product_data][name]': PRODUCT_NAME,
       'payment_intent_data[description]': 'WCVS field report — one-time access',
-      'metadata[sku]': 'wcvs-report',
-      'payment_intent_data[metadata][sku]': 'wcvs-report'
+      'metadata[sku]': 'wcvs-report'
     });
 
     if (!session || !session.url) throw new Error('Stripe returned no checkout url');
@@ -266,15 +222,16 @@ async function returnRoute(request, env, url, sessionId) {
 
   try {
     const session = await stripe(env, `/checkout/sessions/${sessionId}`, {}, 'GET');
-
     if (session && session.payment_status === 'paid') {
-      const token = await grant(env, session);
-      if (token) {
-        return new Response(null, {
-          status: 302,
-          headers: { Location: '/?welcome=1', 'Set-Cookie': cookieHeader(token), 'Cache-Control': 'no-store' }
-        });
-      }
+      const token = await issueToken(env);
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: '/?welcome=1',
+          'Set-Cookie': cookieHeader(token),
+          'Cache-Control': 'no-store'
+        }
+      });
     }
   } catch (err) {
     console.error('[wcvs] return check failed:', err && err.message);
@@ -283,46 +240,10 @@ async function returnRoute(request, env, url, sessionId) {
   return gate(request, env);
 }
 
-async function webhookRoute(request, env) {
-  if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
-  if (!env.STRIPE_WEBHOOK_SECRET) return new Response('webhook not configured', { status: 503 });
-
-  const raw = await request.text();
-  const ok = await verifySignature(raw, request.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET);
-  if (!ok) return new Response('bad signature', { status: 400 });
-
-  let event;
-  try {
-    event = JSON.parse(raw);
-  } catch {
-    return new Response('bad payload', { status: 400 });
-  }
-
-  const object = event && event.data && event.data.object;
-  if (!object) return json({ received: true });
-
-  try {
-    if (
-      (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') &&
-      object.payment_status === 'paid'
-    ) {
-      await grant(env, object);
-    } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
-      await revoke(env, object);
-    }
-  } catch (err) {
-    console.error('[wcvs] webhook handling failed:', err && err.message);
-    return new Response('handler error', { status: 500 });
-  }
-
-  return json({ received: true });
-}
-
 async function entitlementRoute(request, env) {
   const mode = paywallMode(env);
   if (mode === 'off') return json({ entitled: true, paywall: 'off' });
-  const entitled = await isEntitled(env, readCookie(request, COOKIE_NAME));
-  return json({ entitled, paywall: mode });
+  return json({ entitled: await hasAccess(env, readCookie(request, COOKIE_NAME)), paywall: mode });
 }
 
 export default {
@@ -332,7 +253,6 @@ export default {
     const mode = paywallMode(env);
 
     if (path === '/api/checkout') return checkoutRoute(request, env, url);
-    if (path === '/api/stripe/webhook') return webhookRoute(request, env);
     if (path === '/api/entitlement') return entitlementRoute(request, env);
 
     if (mode === 'off') return asset(request, env, path);
@@ -342,7 +262,7 @@ export default {
 
     if (PUBLIC_PATHS.has(path)) return asset(request, env, path);
 
-    if (await isEntitled(env, readCookie(request, COOKIE_NAME))) {
+    if (await hasAccess(env, readCookie(request, COOKIE_NAME))) {
       return asset(request, env, path);
     }
 

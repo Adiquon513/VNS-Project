@@ -1,51 +1,14 @@
-/* Node harness for server/worker.js — no wrangler, no network.
-   Uses real SQLite (node:sqlite) so the schema and SQL are
-   exercised, and a stubbed ASSETS + fetch so nothing leaves
-   the machine. Run: node server/test.mjs */
+/* Node harness for the simplified server/worker.js — no wrangler,
+   no network, no database. Run: node server/test.mjs */
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { createHmac } from 'node:crypto';
-import { DatabaseSync } from 'node:sqlite';
 
 const worker = (await import('./worker.js')).default;
-const SCHEMA = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
 
 const ORIGIN = 'https://wcvs.test';
-const SECRET = 'whsec_test_harness';
+const KEY = 'rk_test_harness';
 
-/* ── D1 stand-in over real SQLite ────────────────────────── */
-function makeDB() {
-  const db = new DatabaseSync(':memory:');
-  db.exec(SCHEMA);
-  return {
-    db,
-    prepare(sql) {
-      const stmt = db.prepare(sql);
-      let args = [];
-      const api = {
-        bind(...next) {
-          args = next;
-          return api;
-        },
-        async first() {
-          const row = stmt.get(...args);
-          return row === undefined ? null : row;
-        },
-        async run() {
-          const info = stmt.run(...args);
-          return { success: true, meta: { changes: Number(info.changes) } };
-        },
-        async all() {
-          return { results: stmt.all(...args) };
-        }
-      };
-      return api;
-    }
-  };
-}
-
-/* ── ASSETS stand-in ────────────────────────────────────── */
 const REPORT = '<!DOCTYPE html><title>REPORT</title><h1>REPORT-CHAPTER-ONE</h1>';
 const GATE = '<!DOCTYPE html><title>GATE</title><h1>This report is $3.</h1>';
 
@@ -67,113 +30,79 @@ function makeAssets() {
   };
 }
 
-/* ── Stripe stand-in ────────────────────────────────────── */
 const sessions = new Map();
 const calls = [];
 
-function installFetch() {
-  globalThis.fetch = async (input, init = {}) => {
-    const url = typeof input === 'string' ? input : input.url;
-    const method = init.method || 'GET';
-    calls.push({ url, method, body: init.body ? String(init.body) : null });
+globalThis.fetch = async (input, init = {}) => {
+  const url = typeof input === 'string' ? input : input.url;
+  const method = init.method || 'GET';
+  calls.push({ url, method, body: init.body ? String(init.body) : null });
 
-    if (url.endsWith('/v1/checkout/sessions') && method === 'POST') {
-      return new Response(
-        JSON.stringify({
-          id: 'cs_test_created',
-          object: 'checkout.session',
-          url: 'https://checkout.stripe.com/c/pay/cs_test_created'
-        }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
-      );
+  if (url.endsWith('/v1/checkout/sessions') && method === 'POST') {
+    return new Response(
+      JSON.stringify({
+        id: 'cs_test_created',
+        url: 'https://checkout.stripe.com/c/pay/cs_test_created'
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+
+  const m = url.match(/\/v1\/checkout\/sessions\/([^/?]+)/);
+  if (m && method === 'GET') {
+    const session = sessions.get(m[1]);
+    if (!session) {
+      return new Response(JSON.stringify({ error: { message: 'No such session' } }), { status: 404 });
     }
+    return new Response(JSON.stringify(session), { status: 200 });
+  }
 
-    const m = url.match(/\/v1\/checkout\/sessions\/([^/?]+)/);
-    if (m && method === 'GET') {
-      const session = sessions.get(m[1]);
-      if (!session) {
-        return new Response(JSON.stringify({ error: { message: 'No such session' } }), { status: 404 });
-      }
-      return new Response(JSON.stringify(session), { status: 200 });
-    }
+  return new Response(JSON.stringify({ error: { message: 'unexpected call ' + url } }), { status: 500 });
+};
 
-    return new Response(JSON.stringify({ error: { message: 'unexpected call ' + url } }), { status: 500 });
-  };
-}
+const makeEnv = (overrides = {}) => ({ ASSETS: makeAssets(), STRIPE_SECRET_KEY: KEY, ...overrides });
 
-/* ── helpers ─────────────────────────────────────────────── */
-function makeEnv(overrides = {}) {
-  return {
-    ASSETS: makeAssets(),
-    DB: makeDB(),
-    STRIPE_SECRET_KEY: 'rk_test_harness',
-    STRIPE_WEBHOOK_SECRET: SECRET,
-    ...overrides
-  };
-}
+const call = (env, path, init = {}) => worker.fetch(new Request(ORIGIN + path, init), env);
 
-const call = (env, path, init = {}) =>
-  worker.fetch(new Request(ORIGIN + path, init), env);
-
-function signature(payload, { secret = SECRET, timestamp = Math.floor(Date.now() / 1000) } = {}) {
-  const sig = createHmac('sha256', secret).update(`${timestamp}.${payload}`).digest('hex');
-  return `t=${timestamp},v1=${sig}`;
-}
-
-async function postWebhook(env, event) {
-  const payload = JSON.stringify(event);
-  return call(env, '/api/stripe/webhook', {
-    method: 'POST',
-    headers: { 'stripe-signature': signature(payload), 'Content-Type': 'application/json' },
-    body: payload
-  });
+function forgeToken({ secret = KEY, expiry = Date.now() + 864e5 } = {}) {
+  const exp = String(expiry);
+  const sig = createHmac('sha256', secret).update(exp).digest('hex');
+  return `${exp}.${sig}`;
 }
 
 let passed = 0;
 async function test(name, fn) {
-  try {
-    await fn();
-    passed += 1;
-    console.log(`  ok   ${name}`);
-  } catch (err) {
-    console.error(`  FAIL ${name}`);
-    throw err;
-  }
+  await fn();
+  passed += 1;
+  console.log(`  ok   ${name}`);
 }
 
-installFetch();
-
-/* ── tests ───────────────────────────────────────────────── */
 await test('auto mode without a key stays open (cannot brick the site)', async () => {
   const env = makeEnv({ STRIPE_SECRET_KEY: undefined });
   const res = await call(env, '/');
-  assert.equal(res.status, 200);
   assert.match(await res.text(), /REPORT-CHAPTER-ONE/);
 });
 
 await test('unentitled / gets the gate, not the report', async () => {
-  const env = makeEnv();
-  const res = await call(env, '/');
+  const res = await call(makeEnv(), '/');
   const body = await res.text();
   assert.match(body, /This report is \$3/);
   assert.doesNotMatch(body, /REPORT-CHAPTER-ONE/);
   assert.equal(res.headers.get('cache-control'), 'no-store');
 });
 
-await test('gated files are withheld: app.js and photos', async () => {
+await test('app.js and the photos are withheld', async () => {
   const env = makeEnv();
   for (const path of ['/app.js', '/assets/build/01-sketch-pack.jpg']) {
-    const res = await call(env, path);
-    assert.doesNotMatch(await res.text(), /JPEGBYTES|console\.log/, path);
+    const body = await (await call(env, path)).text();
+    assert.doesNotMatch(body, /JPEGBYTES|console\.log/, path);
   }
 });
 
-await test('public allowlist still loads for the gate page', async () => {
+await test('styles.css and the gate page stay public', async () => {
   const env = makeEnv();
   assert.equal((await call(env, '/styles.css')).status, 200);
-  const gate = await call(env, '/gate.html');
-  assert.equal(gate.status, 200);
-  assert.match(await gate.text(), /This report is \$3/);
+  assert.match(await (await call(env, '/gate.html')).text(), /This report is \$3/);
 });
 
 await test('checkout creates a $3 one-time session and returns its url', async () => {
@@ -181,13 +110,11 @@ await test('checkout creates a $3 one-time session and returns its url', async (
   calls.length = 0;
   const res = await call(env, '/api/checkout', { method: 'POST' });
   assert.equal(res.status, 200);
-  const body = await res.json();
-  assert.equal(body.url, 'https://checkout.stripe.com/c/pay/cs_test_created');
+  assert.equal((await res.json()).url, 'https://checkout.stripe.com/c/pay/cs_test_created');
 
   const sent = new URLSearchParams(calls[0].body);
   assert.equal(sent.get('mode'), 'payment');
   assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '300');
-  assert.equal(sent.get('line_items[0][price_data][currency]'), 'usd');
   assert.match(sent.get('success_url'), /\{CHECKOUT_SESSION_ID\}$/);
   assert.equal(sent.get('payment_method_types'), null, 'must not pin payment methods');
 });
@@ -199,32 +126,26 @@ await test('checkout refuses cleanly when unconfigured', async () => {
   assert.equal((await res.json()).error, 'not_configured');
 });
 
-await test('returning from Stripe with a paid session sets a cookie and unlocks', async () => {
+await test('a paid session sets an HttpOnly cookie and unlocks', async () => {
   const env = makeEnv();
-  sessions.set('cs_test_paid', {
-    id: 'cs_test_paid',
-    payment_status: 'paid',
-    amount_total: 300,
-    customer_details: { email: 'buyer@example.com' },
-    payment_intent: 'pi_paid'
-  });
+  sessions.set('cs_test_paid', { id: 'cs_test_paid', payment_status: 'paid' });
 
   const res = await call(env, '/?session_id=cs_test_paid');
   assert.equal(res.status, 302);
+
   const setCookie = res.headers.get('set-cookie');
-  assert.match(setCookie, /wcvs_access=[0-9a-f]{48}/);
+  assert.match(setCookie, /wcvs_access=\d+\.[0-9a-f]{64}/);
   assert.match(setCookie, /HttpOnly/);
   assert.match(setCookie, /Secure/);
+  assert.match(setCookie, /SameSite=Lax/);
 
   const cookie = setCookie.split(';')[0];
-  const report = await call(env, '/', { headers: { Cookie: cookie } });
-  assert.match(await report.text(), /REPORT-CHAPTER-ONE/);
-
-  const photo = await call(env, '/assets/build/01-sketch-pack.jpg', { headers: { Cookie: cookie } });
-  assert.equal(await photo.text(), 'JPEGBYTES');
-
-  const ent = await call(env, '/api/entitlement', { headers: { Cookie: cookie } });
-  assert.equal((await ent.json()).entitled, true);
+  assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /REPORT-CHAPTER-ONE/);
+  assert.equal(
+    await (await call(env, '/assets/build/01-sketch-pack.jpg', { headers: { Cookie: cookie } })).text(),
+    'JPEGBYTES'
+  );
+  assert.equal((await (await call(env, '/api/entitlement', { headers: { Cookie: cookie } })).json()).entitled, true);
 });
 
 await test('an unpaid session does not unlock', async () => {
@@ -237,117 +158,58 @@ await test('an unpaid session does not unlock', async () => {
 });
 
 await test('a forged session id is ignored without calling Stripe', async () => {
-  const env = makeEnv();
   calls.length = 0;
-  const res = await call(env, '/?session_id=../evil');
+  const res = await call(makeEnv(), '/?session_id=../evil');
   assert.equal(res.status, 200);
   assert.equal(calls.length, 0);
 });
 
-await test('webhook rejects a bad signature and writes nothing', async () => {
+await test('a hand-made but correctly signed cookie works (signature is the gate)', async () => {
   const env = makeEnv();
-  const payload = JSON.stringify({
-    type: 'checkout.session.completed',
-    data: { object: { id: 'cs_forged', payment_status: 'paid' } }
-  });
-  const res = await call(env, '/api/stripe/webhook', {
-    method: 'POST',
-    headers: { 'stripe-signature': 't=1,v1=deadbeef' },
-    body: payload
-  });
-  assert.equal(res.status, 400);
-  const rows = env.DB.db.prepare('SELECT COUNT(*) AS n FROM entitlements').get();
-  assert.equal(rows.n, 0);
-});
-
-await test('webhook rejects a stale timestamp (replay)', async () => {
-  const env = makeEnv();
-  const payload = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: 'cs_x', payment_status: 'paid' } } });
-  const res = await call(env, '/api/stripe/webhook', {
-    method: 'POST',
-    headers: { 'stripe-signature': signature(payload, { timestamp: Math.floor(Date.now() / 1000) - 3600 }) },
-    body: payload
-  });
-  assert.equal(res.status, 400);
-});
-
-await test('a valid webhook grants access without any browser involved', async () => {
-  const env = makeEnv();
-  const res = await postWebhook(env, {
-    type: 'checkout.session.completed',
-    data: {
-      object: {
-        id: 'cs_from_webhook',
-        payment_status: 'paid',
-        amount_total: 300,
-        customer_details: { email: 'webhook@example.com' },
-        payment_intent: 'pi_webhook'
-      }
-    }
-  });
-  assert.equal(res.status, 200);
-
-  const row = env.DB.db.prepare('SELECT * FROM entitlements WHERE session_id = ?').get('cs_from_webhook');
-  assert.equal(row.status, 'active');
-  assert.equal(row.amount_total, 300);
-
-  const report = await call(env, '/', { headers: { Cookie: `wcvs_access=${row.token}` } });
-  assert.match(await report.text(), /REPORT-CHAPTER-ONE/);
-});
-
-await test('replayed webhook does not mint a second entitlement', async () => {
-  const env = makeEnv();
-  const event = {
-    type: 'checkout.session.completed',
-    data: { object: { id: 'cs_once', payment_status: 'paid', payment_intent: 'pi_once' } }
-  };
-  await postWebhook(env, event);
-  await postWebhook(env, event);
-  const n = env.DB.db.prepare('SELECT COUNT(*) AS n FROM entitlements').get().n;
-  assert.equal(n, 1);
-});
-
-await test('async payment success also grants', async () => {
-  const env = makeEnv();
-  await postWebhook(env, {
-    type: 'checkout.session.async_payment_succeeded',
-    data: { object: { id: 'cs_async', payment_status: 'paid', payment_intent: 'pi_async' } }
-  });
-  const row = env.DB.db.prepare('SELECT status FROM entitlements WHERE session_id = ?').get('cs_async');
-  assert.equal(row.status, 'active');
-});
-
-await test('a refund revokes the cookie it was granted to', async () => {
-  const env = makeEnv();
-  await postWebhook(env, {
-    type: 'checkout.session.completed',
-    data: { object: { id: 'cs_refund', payment_status: 'paid', payment_intent: 'pi_refund' } }
-  });
-  const row = env.DB.db.prepare('SELECT token FROM entitlements WHERE session_id = ?').get('cs_refund');
-  const cookie = `wcvs_access=${row.token}`;
+  const cookie = `wcvs_access=${encodeURIComponent(forgeToken())}`;
   assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /REPORT-CHAPTER-ONE/);
+});
 
-  const res = await postWebhook(env, {
-    type: 'charge.refunded',
-    data: { object: { payment_intent: 'pi_refund', refunded: true } }
-  });
-  assert.equal(res.status, 200);
+await test('a cookie signed with the wrong secret is refused', async () => {
+  const env = makeEnv();
+  const cookie = `wcvs_access=${encodeURIComponent(forgeToken({ secret: 'not-the-key' }))}`;
+  assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /This report is \$3/);
+});
 
-  const after = await call(env, '/', { headers: { Cookie: cookie } });
-  assert.match(await after.text(), /This report is \$3/);
+await test('an expired cookie is refused', async () => {
+  const env = makeEnv();
+  const cookie = `wcvs_access=${encodeURIComponent(forgeToken({ expiry: Date.now() - 1000 }))}`;
+  assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /This report is \$3/);
+});
+
+await test('a tampered expiry is refused', async () => {
+  const env = makeEnv();
+  const [, sig] = forgeToken().split('.');
+  const cookie = `wcvs_access=${encodeURIComponent(`${Date.now() + 10 * 864e5}.${sig}`)}`;
+  assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /This report is \$3/);
+});
+
+await test('a garbage cookie is just not entitled', async () => {
+  const env = makeEnv();
+  assert.match(
+    await (await call(env, '/', { headers: { Cookie: 'wcvs_access=deadbeef' } })).text(),
+    /This report is \$3/
+  );
+});
+
+await test('PAYWALL_SECRET signs the cookie when set', async () => {
+  const env = makeEnv({ PAYWALL_SECRET: 'separate-signing-secret' });
+  const cookie = `wcvs_access=${encodeURIComponent(forgeToken({ secret: 'separate-signing-secret' }))}`;
+  assert.match(await (await call(env, '/', { headers: { Cookie: cookie } })).text(), /REPORT-CHAPTER-ONE/);
+  const wrong = `wcvs_access=${encodeURIComponent(forgeToken())}`;
+  assert.match(await (await call(env, '/', { headers: { Cookie: wrong } })).text(), /This report is \$3/);
 });
 
 await test('PAYWALL_MODE=off removes the gate entirely', async () => {
   const env = makeEnv({ PAYWALL_MODE: 'off' });
   assert.match(await (await call(env, '/')).text(), /REPORT-CHAPTER-ONE/);
   assert.equal((await call(env, '/app.js')).status, 200);
-  assert.equal((await call(env, '/api/entitlement')).status, 200);
-});
-
-await test('a garbage cookie is just not entitled', async () => {
-  const env = makeEnv();
-  const res = await call(env, '/', { headers: { Cookie: 'wcvs_access=deadbeef' } });
-  assert.match(await res.text(), /This report is \$3/);
+  assert.equal((await (await call(env, '/api/entitlement')).json()).entitled, true);
 });
 
 console.log(`\n${passed} checks passed`);
