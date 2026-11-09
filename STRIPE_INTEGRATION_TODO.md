@@ -16,9 +16,10 @@ going live.
 | Field | Current Value | What to Set |
 |---|---|---|
 | `mode` | `payment` | One-time charge, correct for a tip/donation. Use `subscription` only if you switch to recurring billing — pay-what-you-want can't be recurring. |
-| `success_url` | `<origin>/?support=thanks` | Your post-payment page. Keep `?support=thanks` or point it at a dedicated thanks page; the site does not read that parameter yet. |
+| `success_url` | `<origin>/thanks` | The Worker renders a thank-you page at `/thanks`. Point this at your own page instead if you'd rather host it. |
 | `cancel_url` | `<origin>/` | Where a supporter lands if they back out. |
-| `line_items[0].price_data.unit_amount` | `500` (US$5) | The tip amount in cents. To let supporters choose, create a **Customers choose what to pay** Price in the Dashboard (https://dashboard.stripe.com/prices) and replace the whole line item with `price: 'price_…', quantity: 1` — Checkout Sessions can't take a customer-entered amount inline, only a custom Price. |
+| `line_items[0][price]` | unset — falls back to an inline price | This is the Studio sample's `{{PRICE_ID}}`. Set `STRIPE_PRICE_ID` in Sites → Secrets to use a Price from https://dashboard.stripe.com/prices; a **Customers choose what to pay** Price is the only way to let supporters pick the amount. |
+| `line_items[0].price_data.unit_amount` | `500` (US$5) | Used only while `STRIPE_PRICE_ID` is unset. The flat tip amount in cents. |
 | `line_items[0].price_data.product_data.name` | `Support WCVS research` | The product name shown on Stripe's page and on receipts. |
 | `origin_context` | `mobile_app` | Set by Checkout Studio. This is a **web** page, so `web` is the accurate value; leaving `mobile_app` may apply in-app-purchase optimisations that don't fit. |
 | `integration_identifier` | `hosted_mobile_app_0001` | Set by Checkout Studio. Free-form label (max 200 chars) used to group sessions in Stripe reporting; change it to something you'll recognise. |
@@ -54,22 +55,22 @@ needed, because Checkout is a redirect to Stripe's own page rather than an embed
 Until the key exists `/api/checkout` answers 503 with a short "not switched on yet" page, so a
 click is never a dead end and the report stays free.
 
-**2. API version.** There is no Stripe SDK here — the Worker calls the REST API directly, so
-the account's default API version applies. `ui_mode: hosted_page` requires the `2026-03-25`
-version or later. If checkout returns an "invalid ui_mode" error, the account is on an older
-version: either upgrade it in Workbench or delete the `ui_mode` line (hosted page is the default).
+**2. API version.** The request pins `Stripe-Version: 2026-10-28.endive`, the version the Studio
+sample targets, so `ui_mode: hosted_page` stays valid whatever the account's default is. Delete
+that header to follow the account default instead (it must then be `2026-03-25` or later).
 
-**3. Project structure.** Only two files changed:
+**3. Project structure.** The Studio sample's form posts to `/create-checkout-session`; here the
+same route is `/api/checkout`, and the page reaches it with ordinary links instead of a form.
 
 ```
-server/worker.js   – Worker: static assets + POST/GET /api/checkout → 303 to Stripe
+server/worker.js   – Worker: static assets + GET/POST /api/checkout → 303 to Stripe, + /thanks
 app.js             – the Support links point at /api/checkout
 STRIPE_INTEGRATION_TODO.md
 ```
 
 **4. Flow.** Visitor clicks Support (nav pill, menu row, or footer link) → `GET /api/checkout`
 → Worker creates the Session → `303` to `checkout.stripe.com` → supporter pays with card or
-Apple/Google Pay → Stripe redirects back to `/?support=thanks`.
+Apple/Google Pay → Stripe redirects back to `/thanks`.
 
 **5. Testing.** Use a test secret key and card `4242 4242 4242 4242`, any future expiry, any CVC,
 any postcode. Test-mode sessions are labelled TEST in the Stripe Dashboard. Apple Pay can't be

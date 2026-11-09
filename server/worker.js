@@ -96,13 +96,22 @@ async function createCheckoutSession(env, url) {
     submit_type: 'auto',
     integration_identifier: 'hosted_mobile_app_0001',
     origin_context: 'mobile_app',
-    success_url: `${origin}/?support=thanks`,
+    success_url: `${origin}/thanks`,
     cancel_url: `${origin}/`,
-    'line_items[0][quantity]': '1',
-    'line_items[0][price_data][currency]': 'usd',
-    'line_items[0][price_data][unit_amount]': '500',
-    'line_items[0][price_data][product_data][name]': 'Support WCVS research'
+    'line_items[0][quantity]': '1'
   });
+
+  /* A Price from the Dashboard — the Studio sample's {{PRICE_ID}} — wins
+     when configured, and is the only way to offer a customer-entered
+     amount (a "customers choose what to pay" Price). Otherwise the tip
+     is a flat $5, which needs no catalogue setup at all. */
+  if (env.STRIPE_PRICE_ID) {
+    form.set('line_items[0][price]', env.STRIPE_PRICE_ID);
+  } else {
+    form.set('line_items[0][price_data][currency]', 'usd');
+    form.set('line_items[0][price_data][unit_amount]', '500');
+    form.set('line_items[0][price_data][product_data][name]', 'Support WCVS research');
+  }
 
   let res;
   let data = {};
@@ -111,7 +120,10 @@ async function createCheckoutSession(env, url) {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
-        'Content-Type': 'application/x-www-form-urlencoded'
+        'Content-Type': 'application/x-www-form-urlencoded',
+        /* Pinned to the version the Studio sample targets, so the
+           ui_mode enum is stable regardless of the account default. */
+        'Stripe-Version': '2026-10-28.endive'
       },
       body: form.toString()
     });
@@ -133,6 +145,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if (path === '/thanks') {
+      return notice(
+        'Thank you',
+        'Your support keeps this work independent, and it changes nothing about the report — that stays free for everyone.',
+        200
+      );
+    }
 
     if (path === '/api/checkout') {
       if (request.method !== 'GET' && request.method !== 'POST') {
