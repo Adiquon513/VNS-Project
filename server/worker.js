@@ -11,6 +11,11 @@
 
 const STRIPE_API = 'https://api.stripe.com/v1';
 
+/* WCVS — Support this work. A Price ID is a public catalogue
+   identifier, not a credential, so it belongs in the code; set
+   STRIPE_PRICE_ID to override it without editing this file. */
+const DEFAULT_PRICE_ID = 'price_1UZxFPEad0FUASXAjg9TwHhG';
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -101,17 +106,7 @@ async function createCheckoutSession(env, url) {
     'line_items[0][quantity]': '1'
   });
 
-  /* A Price from the Dashboard — the Studio sample's {{PRICE_ID}} — wins
-     when configured, and is the only way to offer a customer-entered
-     amount (a "customers choose what to pay" Price). Otherwise the tip
-     is a flat $5, which needs no catalogue setup at all. */
-  if (env.STRIPE_PRICE_ID) {
-    form.set('line_items[0][price]', env.STRIPE_PRICE_ID);
-  } else {
-    form.set('line_items[0][price_data][currency]', 'usd');
-    form.set('line_items[0][price_data][unit_amount]', '500');
-    form.set('line_items[0][price_data][product_data][name]', 'Support WCVS research');
-  }
+  form.set('line_items[0][price]', env.STRIPE_PRICE_ID || DEFAULT_PRICE_ID);
 
   let res;
   let data = {};

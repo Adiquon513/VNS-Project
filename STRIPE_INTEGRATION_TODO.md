@@ -18,8 +18,7 @@ going live.
 | `mode` | `payment` | One-time charge, correct for a tip/donation. Use `subscription` only if you switch to recurring billing — pay-what-you-want can't be recurring. |
 | `success_url` | `<origin>/thanks` | The Worker renders a thank-you page at `/thanks`. Point this at your own page instead if you'd rather host it. |
 | `cancel_url` | `<origin>/` | Where a supporter lands if they back out. |
-| `line_items[0][price]` | unset — falls back to an inline price | This is the Studio sample's `{{PRICE_ID}}`. Set `STRIPE_PRICE_ID` in Sites → Secrets to use a Price from https://dashboard.stripe.com/prices; a **Customers choose what to pay** Price is the only way to let supporters pick the amount. |
-| `line_items[0].price_data.unit_amount` | `500` (US$5) | Used only while `STRIPE_PRICE_ID` is unset. The flat tip amount in cents. |
+| `line_items[0][price]` | `price_1UZxFPEad0FUASXAjg9TwHhG` | Set as `DEFAULT_PRICE_ID` in [server/worker.js](server/worker.js) — this is the Studio sample's `{{PRICE_ID}}`. A different Price can be used without touching code by setting `STRIPE_PRICE_ID` in Sites → Secrets. |
 | `line_items[0].price_data.product_data.name` | `Support WCVS research` | The product name shown on Stripe's page and on receipts. |
 | `origin_context` | `mobile_app` | Set by Checkout Studio. This is a **web** page, so `web` is the accurate value; leaving `mobile_app` may apply in-app-purchase optimisations that don't fit. |
 | `integration_identifier` | `hosted_mobile_app_0001` | Set by Checkout Studio. Free-form label (max 200 chars) used to group sessions in Stripe reporting; change it to something you'll recognise. |
