@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=mode4" />
+<link rel="stylesheet" href="styles.css?v=frame5" />
 <script>
   /* set the mode before first paint, so there is no flash */
   try {
@@ -280,7 +280,10 @@
       </div>
 
       <div class="mech-fig" aria-hidden="true">
-        <svg viewBox="0 0 640 720" id="mechSvg">
+        <div class="mech-frame">
+          <span class="mf-corner tl"></span><span class="mf-corner tr"></span>
+          <span class="mf-corner bl"></span><span class="mf-corner br"></span>
+          <svg viewBox="0 0 640 720" id="mechSvg">
           <defs>
             <linearGradient id="gTrace" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#3ff0d2" />
@@ -342,13 +345,14 @@
             <path class="trace" id="t4" d="M512 588v40" stroke="url(#gTrace)" />
           </g>
           <circle id="pulse" r="5" fill="#3ff0d2" filter="url(#soft)" />
-        </svg>
+          </svg>
 
-        <div class="fig-readout">
-          <span data-fr="0" class="on">AFFERENT → NTS</span>
-          <span data-fr="1">EFFERENT → SPLENIC N.</span>
-          <span data-fr="2">α7nAChR → ↓ NF-κB</span>
-          <span data-fr="3">T5–T9 SUB-THRESHOLD</span>
+          <div class="fig-readout">
+            <span data-fr="0" class="on">AFFERENT → NTS</span>
+            <span data-fr="1">EFFERENT → SPLENIC N.</span>
+            <span data-fr="2">α7nAChR → ↓ NF-κB</span>
+            <span data-fr="3">T5–T9 SUB-THRESHOLD</span>
+          </div>
         </div>
       </div>
     </div>
