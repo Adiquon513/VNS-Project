@@ -10,7 +10,6 @@ rm -rf "$out/assets"
 mkdir -p "$out/assets"
 
 cp "$root/index.html" "$root/app.js" "$root/styles.css" "$out/assets/"
-cp "$root/server/gate.html" "$out/assets/gate.html"
 cp -R "$root/assets/." "$out/assets/assets/"
 cp "$root/server/worker.js" "$out/worker.js"
 
