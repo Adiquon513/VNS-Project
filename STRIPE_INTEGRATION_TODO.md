@@ -46,13 +46,18 @@ These were configured in Checkout Studio and are already set correctly.
 
 ## Setup and next steps
 
-**1. Secret key (the only required step).** Add `STRIPE_SECRET_KEY` in Sites → Secrets — a
-restricted `rk_test_…` key to try it, `rk_live_…` to take real payments. Never paste it into
-chat or commit it; `.gitignore` already excludes `.env` and `.dev.vars`. No publishable key is
-needed, because Checkout is a redirect to Stripe's own page rather than an embedded form.
+**1. Payment link (what the site uses now).** Support opens the Donation payment link, so the
+site needs no key at all — `SUPPORT_URL` in [app.js](app.js) holds the `buy.stripe.com/…` URL.
+Change that one line to change the destination, or set it to `''` to hide the links.
 
-Until the key exists `/api/checkout` answers 503 with a short "not switched on yet" page, so a
-click is never a dead end and the report stays free.
+**1b. Secret key (only for the Worker path).** To create sessions server-side instead, add
+`STRIPE_SECRET_KEY` in Sites → Secrets — a restricted `rk_test_…` key to try it, `rk_live_…` for
+real money — and point `SUPPORT_URL` back at `/api/checkout`. Never paste a key into chat or
+commit it. Until then `/api/checkout` answers 503 with a short page.
+
+**Note from the Stripe Dashboard:** payment links were reported as paused on this account while
+the business is verified. The page loads, but a payment may be refused until any pending action
+items are cleared.
 
 **2. API version.** The request pins `Stripe-Version: 2026-10-28.endive`, the version the Studio
 sample targets, so `ui_mode: hosted_page` stays valid whatever the account's default is. Delete
@@ -67,9 +72,13 @@ app.js             – the Support links point at /api/checkout
 STRIPE_INTEGRATION_TODO.md
 ```
 
-**4. Flow.** Visitor clicks Support (nav pill, menu row, or footer link) → `GET /api/checkout`
-→ Worker creates the Session → `303` to `checkout.stripe.com` → supporter pays with card or
-Apple/Google Pay → Stripe redirects back to `/thanks`.
+**4. Flow (in use).** Visitor clicks Support (nav pill, menu row, or footer link) → the Stripe
+payment link for the Donation product, set as `SUPPORT_URL` in [app.js](app.js) → supporter pays
+with card, Apple Pay or Google Pay → Stripe shows its own confirmation page.
+
+The Worker's `GET /api/checkout` is the alternative: it creates the Session server-side, redirects,
+and returns to `/thanks` afterwards. It needs `STRIPE_SECRET_KEY`; whichever `SUPPORT_URL` points
+at is what the buttons use.
 
 **5. Testing.** Use a test secret key and card `4242 4242 4242 4242`, any future expiry, any CVC,
 any postcode. Test-mode sessions are labelled TEST in the Stripe Dashboard. Apple Pay can't be

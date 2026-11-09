@@ -11,12 +11,10 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ── support link ────────────────────────────────────── */
-  /* Where the Support link goes. The default posts to the
-     Worker's /api/checkout, which opens Stripe Checkout with a
-     pay-what-you-want price. Swap in a Stripe payment link
-     ('https://donate.stripe.com/…') if you ever prefer a static
-     URL. Set it to '' to hide every Support link. */
-  var SUPPORT_URL = '/api/checkout';
+  /* Stripe payment link for the Donation product. Set it to '' to
+     hide every Support link; point it at '/api/checkout' instead
+     to use the Worker endpoint (that path needs STRIPE_SECRET_KEY). */
+  var SUPPORT_URL = 'https://buy.stripe.com/14A00j5x5cVz0nq7g20oM00';
   (function support() {
     var links = $$('[data-support]');
     if (!links.length) return;
