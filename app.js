@@ -10,6 +10,28 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* ── light / dark ─────────────────────────────────────── */
+  (function mode() {
+    var root = document.documentElement;
+    var btn = $('#modeBtn');
+    if (!btn) return;
+
+    var paint = function (m) {
+      root.setAttribute('data-mode', m);
+      var light = m === 'light';
+      btn.setAttribute('aria-pressed', String(light));
+      btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    };
+
+    paint(root.getAttribute('data-mode') === 'light' ? 'light' : 'dark');
+
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
+      paint(next);
+      try { localStorage.setItem('wcvs-mode', next); } catch (e) {}
+    });
+  })();
+
   /* ── support link ────────────────────────────────────── */
   /* Stripe payment link for the Donation product. Set it to '' to
      hide every Support link; point it at '/api/checkout' instead
