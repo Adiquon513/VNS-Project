@@ -1450,4 +1450,14 @@ footer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var
 .foot-bottom a[data-support] { color: rgba(242, 239, 233, 0.5); }
 @media (hover: hover) { .foot-bottom a[data-support]:hover { color: var(--accent); } }
 
-@media (max-width: 1020px) { .nav-support { display: none; } }
+/* the nav links collapse below this width, but the tip link is the
+   one element worth keeping reachable on a phone */
+@media (max-width: 1020px) {
+  .nav-support {
+    margin-left: auto;
+    padding: 6px 11px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+  #menuBtn { margin-left: 0; }
+}
