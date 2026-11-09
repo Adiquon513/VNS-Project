@@ -2,3 +2,9 @@
 /artifacts/
 .DS_Store
 Thumbs.db
+
+# skills CLI agent mirrors — canonical copy is .agents/skills
+/*/skills/
+/agent/
+/data/
+/skills/
