@@ -5,6 +5,7 @@ Thumbs.db
 
 # skills CLI agent mirrors — canonical copy is .agents/skills
 /*/skills/
+!/.agents/skills/
 /agent/
 /data/
 /skills/
