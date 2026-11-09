@@ -48,7 +48,7 @@ body {
   background: var(--ink);
   color: var(--bone);
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -124,11 +124,11 @@ main, nav, footer, #progress, .marquee { position: relative; z-index: 1; }
   color: var(--mute);
   max-width: 62ch;
 }
-.lede strong { color: var(--bone); font-weight: 500; }
+.lede strong { color: var(--bone); font-weight: 600; }
 .narrow { max-width: 46ch; }
 
 p { color: var(--mute); }
-p strong { color: var(--bone); font-weight: 500; }
+p strong { color: var(--bone); font-weight: 600; }
 aside, .aside { color: 0.62; }
 
 .micro {
@@ -1594,3 +1594,14 @@ html[data-mode="light"] .shot-frame { background: #e8e5dd; }
 html[data-mode="light"] .marquee { background: rgba(22, 24, 30, 0.03); }
 html[data-mode="light"] .ambient i { opacity: 0.22; mix-blend-mode: multiply; }
 html[data-mode="light"] #field { opacity: 0.3; }
+
+/* ── a firmer small-print weight, in both modes ────────────
+   Monospace labels sit at 8-11px; at the 300 the text used to
+   inherit they smeared. 500 holds the strokes without widening
+   the layout enough to notice. */
+.kicker, .micro, .stat-cap, .panel-kind, .panel-num, .card-year,
+.card-tag, .nav-links a, .nav-tag, .specs dt, .dash-id, .m-head,
+.m-foot, .hero-spec span, .scroll-cue, .marquee, .foot-bottom,
+.fig-cap, .pin-meta > span, .rig-label, .svg-lab, .ms-num, .step-num {
+  font-weight: 500;
+}
