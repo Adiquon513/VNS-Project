@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+  Adrian Zislis — personal portfolio. GitHub Pages ready.
+  To finish setting it up:
+    1. EMAIL     → uncomment the mailto link in the contact section
+    2. PROJECTS  → the MateCon card has photo slots waiting for images
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adrian Zislis — Biomedical engineering &amp; mechatronics</title>
+  <meta name="description" content="Portfolio of Adrian Zislis (Adiquon) — biomedical engineering and mechatronics. Wearables, printed hardware, sensor stacks and the controller code that keeps them honest." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta property="og:title" content="Adrian Zislis — Biomedical engineering &amp; mechatronics" />
+  <meta property="og:description" content="Wearables, printed hardware, sensor stacks and controller code. Featuring WCVS — a non-electrical wearable for the physical half of anxiety and depression." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="site-head">
+    <a class="mark" href="#top" aria-label="Adrian Zislis, home">Adrian Zislis<span class="mark-dot">.</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Biomedical engineering <span>/</span> Mechatronics <span>/</span> 2026</p>
+          <h1 class="hero-title">
+            I build hardware<br />
+            that <em>meets the body</em>.
+          </h1>
+          <p class="lede">
+            Printed frames, cold copper, twelve vibration motors and the sensor
+            stack that has to agree with all of it. I work on the physical half of
+            problems that are usually treated only in the head.
+          </p>
+          <div class="hero-foot">
+            <a class="btn" href="#work">See the work</a>
+            <a class="btn ghost" href="https://github.com/Adiquon513" rel="me noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <figure class="hero-fig">
+          <img src="assets/wcvs/17-rail-nodes.jpg"
+               alt="A long black printed rail with gold coin vibration motors wired in a line down its channel."
+               fetchpriority="high" decoding="async" />
+          <figcaption>WCVS · eight ERM nodes wired down the TPU rail</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══════════ 01 WORK ═══════════ -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="kicker">01 — Selected work</span>
+          <h2 class="h2">One system,<br /><em>built the hard way</em>.</h2>
+        </header>
+
+        <article class="project">
+          <div class="proj-head">
+            <p class="proj-meta">WCVS · Independent research · 2026</p>
+            <h3 class="proj-title">The Autonomic Bridge</h3>
+            <p class="proj-lede">
+              A wearable for the part of depression and anxiety that lives in the
+              body. Two braided copper straps run the length of a printed TPU spine
+              frame over T1–T12; four Peltier modules chill them; twelve vibration
+              nodes pulse against the back and one more sits on the tragus, over the
+              auricular branch of the vagus. <strong>No electrical current ever
+              crosses the skin.</strong>
+            </p>
+            <dl class="specs">
+              <div><dt>Dual site</dt><dd>Auricular + T1–T12 paraspinal</dd></div>
+              <div><dt>Cold path</dt><dd>2 × 10 mm braided copper, 4 Peltiers</dd></div>
+              <div><dt>Haptics</dt><dd>12 ERM in-frame nodes, 1 tragus node</dd></div>
+              <div><dt>Sensing</dt><dd>HRV · EDA · respiration · STAI-6 / GAD-7 / PHQ-9</dd></div>
+              <div><dt>Control</dt><dd>Python, slew-limited, forced rest after 30 min</dd></div>
+              <div><dt>Stage</dt><dd>Feasibility — controller bench-tested</dd></div>
+            </dl>
+            <p class="proj-note">
+              Source and build notes are available on request.
+              <a href="https://github.com/Adiquon513" rel="noopener">Ask on GitHub ↗</a>
+            </p>
+          </div>
+
+          <div class="gallery">
+            <figure>
+              <img src="assets/wcvs/18-fit-check.jpg"
+                   alt="The printed spine rail held against the back of a person wearing a grey hoodie, at full length."
+                   loading="lazy" decoding="async" />
+              <figcaption>Fit check — the 483 mm rail against the spine</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/14-nodes.jpg"
+                   alt="Coin vibration motors soldered to coloured leads, held in helping-hands clamps over a red mat."
+                   loading="lazy" decoding="async" />
+              <figcaption>ERM nodes soldered, waiting for their pockets</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/24-justin.jpg"
+                   alt="A person soldering a small motor at a workbench, laptop beside them showing signal traces."
+                   loading="lazy" decoding="async" />
+              <figcaption>Soldering a node beside live session traces</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/21-controller-replay.jpg"
+                   alt="A laptop screen showing plotted session traces above a terminal printing a list of passing controller checks."
+                   loading="lazy" decoding="async" />
+              <figcaption>Controller replay — every safety check, ALL PASS</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/19-frame-bench.jpg"
+                   alt="A workbench with two long printed rails, a blue anvil, hand tools, a fan and loose modules laid out."
+                   loading="lazy" decoding="async" />
+              <figcaption>Bench layout — two rails, tools, modules</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/06-peltier-test.jpg"
+                   alt="Peltier modules clamped to heatsinks, wired to a battery holder and a small driver board on a dark bench."
+                   loading="lazy" decoding="async" />
+              <figcaption>Bench test — Peltiers, heatsinks, one battery</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/04-prototype-02.jpg"
+                   alt="A blue printed housing holding a peristaltic pump head and a small driver board in separate bays."
+                   loading="lazy" decoding="async" />
+              <figcaption>v2 housing — pump and driver in printed bays</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/wcvs/07-peltier-failure.jpg"
+                   alt="A cracked Peltier module with its ceramic face split away, surrounded by fragments on a dark desk."
+                   loading="lazy" decoding="async" />
+              <figcaption>The version that failed — a Peltier after thermal cycling</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- MateCon — photo slots waiting for images -->
+        <article class="project next">
+          <p class="proj-meta">MateCon · In progress</p>
+          <h3 class="proj-title">MateCon</h3>
+          <p class="proj-lede">
+            The next build. Photos and notes land here as it comes together.
+          </p>
+          <div class="slots" aria-hidden="true">
+            <div class="slot">photo</div>
+            <div class="slot">photo</div>
+            <div class="slot">photo</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 ABOUT ═══════════ -->
+    <section class="section about" id="about">
+      <div class="wrap about-inner">
+        <header class="sec-head">
+          <span class="kicker">02 — About</span>
+          <h2 class="h2">Most of it was<br /><em>learned at the bench</em>.</h2>
+        </header>
+
+        <div class="about-copy">
+          <p class="lede">
+            I'm Adrian Zislis — Adiquon online. I learn by breaking things on
+            purpose: a Peltier cracked open under thermal cycling, a housing
+            re-printed four times, twelve motors wired into one rail and then a
+            controller written to decide whether they are allowed to run.
+          </p>
+          <p>
+            What I care about is hardware that is safe by construction — limits that
+            sit below the software, fallbacks that do not depend on a bug-free
+            build, and documentation honest enough to show the version that failed.
+          </p>
+
+          <ul class="tools" aria-label="Skills">
+            <li>3D printing · TPU / PLA</li>
+            <li>Soldering &amp; harnesses</li>
+            <li>Peltier thermal design</li>
+            <li>ERM haptics</li>
+            <li>Sensor integration</li>
+            <li>Python controller code</li>
+            <li>Test + replay harnesses</li>
+            <li>Technical documentation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <footer class="foot" id="contact">
+    <div class="wrap foot-inner">
+      <div>
+        <span class="kicker">03 — Contact</span>
+        <h2 class="foot-title">Got hardware<br />to argue about?</h2>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/Adiquon513" rel="me noopener">GitHub — @Adiquon513 ↗</a>
+        <!-- Add your email: <a href="mailto:you@example.com">you@example.com ↗</a> -->
+        <p class="foot-note">Build notes for WCVS available on request.</p>
+      </div>
+    </div>
+    <div class="wrap foot-base">
+      <span>© <span id="year">2026</span> Adrian Zislis · Adiquon</span>
+      <span>Made by hand. Served by GitHub Pages.</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
